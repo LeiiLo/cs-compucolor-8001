@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cave Story on the Compucolor 8001</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23000'/%3E%3Cpath d='M1 1h6v1H1zM1 2h1v3H1zM1 5h6v1H1z' fill='%230ff'/%3E%3Cpath d='M3 3h2v1H3z' fill='%23f00'/%3E%3Cpath d='M6 6h2v1H6z' fill='%23ff0'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;background:#111;color:#bbb;font:14px/1.45 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  main{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px}
+  [hidden]{display:none!important}
+  a{color:#8cf}
+  h1{font-size:19px;margin:8px 0;color:#eee}
+  p{margin:0;max-width:520px}
+  #load{max-width:520px;padding:8px}
+  #load li{margin:10px 0}
+  input[type=file]{font:inherit;color:#eee;max-width:100%}
+  #progress,#busy{color:#fd6;min-height:1.45em}
+  details{max-width:520px;width:100%}
+  pre{white-space:pre-wrap;font-size:11px}
+  #game{display:contents}
+  #glass{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+  canvas{background:#000;border-radius:6px;image-rendering:pixelated}
+  #screen{width:min(100%,900px,calc(72vh*960/700))}
+  #view{width:min(100%,520px,calc(48vh*576/448))}
+  #panel{width:min(100%,520px);background:#000;border-radius:6px;padding:4px 8px;box-sizing:border-box;font:600 14px/1.3 ui-monospace,monospace;white-space:pre;overflow:hidden;min-height:11.4em}
+  #over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000c;border-radius:6px;text-align:center;padding:10px;color:#fff}
+  .bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(100%,520px)}
+  .bar button,#over button,dialog button{height:36px;padding:0 12px}
+  .pad{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;width:min(100%,520px)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,62px));gap:6px}
+  button{height:54px;border:1px solid #555;border-radius:10px;background:#222;color:#eee;font:600 13px system-ui,sans-serif;touch-action:none}
+  button:active,button.held{background:#555}
+  select{font:inherit;background:#222;color:#eee;border:1px solid #555;border-radius:8px;height:36px;max-width:100%}
+  dialog{background:#181818;color:#ddd;border:1px solid #555;border-radius:12px;max-width:min(92vw,440px)}
+  dialog > div{display:flex;flex-direction:column;gap:12px}
+  @media (orientation:landscape) and (max-height:540px){
+    main{display:grid;grid-template-columns:196px 1fr 196px;align-items:center;gap:4px;padding:2px}
+    #glass{grid-column:2;grid-row:1}
+    #screen{width:min(100%,calc(96vh*960/700))}
+    #view{width:min(100%,calc(62vh*576/448))}
+    #panel{font-size:11px}
+    .pad{display:contents} .left{grid-column:1;grid-row:1} .right{grid-column:3;grid-row:1}
+    .bar,p,details,#load{grid-column:1/4}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section id="load" hidden>
+    <h1>Cave Story on the Compucolor 8001</h1>
+    <p>Cave Story on a colour computer from December 1976. You need your own copy of the free game.</p>
+    <ol>
+      <li>Download the free Cave Story, the English version, as a zip: <a href="https://www.cavestory.org/" target="_blank" rel="noopener">cavestory.org</a>.</li>
+      <li>Choose that zip here. It stays on your device; this page converts it itself.<br><br><input id="file" type="file" accept=".zip,application/zip"></li>
+    </ol>
+    <p id="progress" role="status"></p>
+  </section>
+  <div id="game" hidden>
+    <div id="glass">
+      <canvas id="screen" width="960" height="700" aria-label="The Compucolor's screen"></canvas>
+      <canvas id="view" width="576" height="448" hidden aria-label="The game"></canvas>
+      <div id="panel" hidden></div>
+      <div id="over" hidden><p id="oversay"></p><button id="again">Load the tape again</button></div>
+    </div>
+    <div class="pad">
+      <div class="grid left">
+        <span></span><button data-code="28">▲<br>look</button><span></span>
+        <button data-code="26">◀</button><button data-code="10">▼<br>talk</button><button data-code="25">▶</button>
+      </div>
+      <div class="grid right">
+        <button data-code="80">pause</button><button data-code="77">map</button><button data-code="65">weapon ◀</button>
+        <button data-code="83">weapon ▶</button><button data-code="67">hop</button><button data-code="88">fire<br>X</button>
+        <button data-code="86">view<br>V</button><span></span><button data-code="90">jump<br>Z</button>
+      </div>
+    </div>
+    <div class="bar">
+      <span id="tape"></span>
+      <button id="chapters">Chapters</button>
+      <button id="shape"></button>
+    </div>
+    <p id="busy" role="status"></p>
+  </div>
+  <dialog id="menu">
+    <div>
+      <label>Start from <select id="pick"></select></label>
+      <label><input type="checkbox" id="hold"> Arrows walk while held (the 8001 cannot tell when a key is let go, so the page sends a stop for you)</label>
+      <label>Processor <select id="speed"><option value="1">as in a real 8001</option><option value="2">2 times as fast (no real 8001)</option><option value="3">3 times as fast (no real 8001)</option></select></label>
+      <label><input type="checkbox" id="bell"> Bell: rings when you are hurt and when a weapon gains a level</label>
+      <button id="go">Load that tape</button>
+      <button id="erase">Erase all saves</button>
+      <button id="forget" hidden>Use a different copy of the game</button>
+      <button id="close">Back to the game</button>
+    </div>
+  </dialog>
+  <p id="help">Press <b>jump</b> to start. Down goes through doors, talks and opens. The end of a chapter loads the next tape by itself. On a computer: arrows, Z jump, C hop, X fire, P pause, M map, A and S change weapon, V changes the view. The views are Glide, Follow (as on the Model 100) and Pages.</p>
+  <details>
+    <summary>About this</summary>
+    <p>An emulated Compucolor 8001 with 32K. The screen and memory are as in its manual. Where its timer and keyboard chip sits, and what its keyboard sends, are from the maker's schematic and manual. The letter shapes are your browser's. It has never run on a real 8001. The 8001 has only a bell; its pitch here is a guess.</p>
+    <p>The colours are ours: the TRS-80 Model 100 version this began from has none.</p>
+    <p>Fan project. Cave Story is by Studio Pixel (Daisuke "Pixel" Amaya) and published by Nicalis; this is not connected with either.</p>
+    <p>Code © 2026 LeiiLo, MIT licence: <a href="https://github.com/LeiiLo/cs-compucolor-8001">github.com/LeiiLo/cs-compucolor-8001</a></p>
+    <pre id="licences"></pre>
+  </details>
+</main>
+<script>/*SCRIPTS*/</script>
+<script type="application/json" id="tapes">/*TAPES*/</script>
+<script type="application/json" id="sources">/*SOURCES*/</script>
+<script>
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+const $ = id => document.getElementById(id);
+const parse = (id, or) => { const text = $(id).textContent.trim(); return text && !text.startsWith('/*') ? JSON.parse(text) : or; };
+const SOURCES = parse('sources', {});
+const BUILT = parse('tapes', null);               // the programs, built beforehand, or nothing
+const LIST = SOURCES.LIST || (BUILT || []).map(t => ({number: t.number, tape: t.tape, folder: t.folder}));
+$('licences').textContent = [SOURCES.LICENSE, SOURCES['THIRD-PARTY.md']].filter(Boolean).join('\n\n');
+const SAVES = 0xff00;                             // the last 256 bytes: every save and record is there
+
+const kept = {
+  get(key) { try { return localStorage.getItem('cs8001.' + key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem('cs8001.' + key, value); } catch {} },
+  drop(key) { try { localStorage.removeItem('cs8001.' + key); } catch {} },
+};
+const pack = bytes => btoa(String.fromCharCode(...bytes));
+const unpack = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+// Tapes built beforehand come compressed.
+const inflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+const chapterOf = tape => {
+  const found = /^CAVE?(\d+)([A-Z]?)$/.exec(tape);
+  return found ? `Chapter ${+found[1]}${found[2] ? ', part ' + found[2] : ''}` : tape;
+};
+
+// ---- the screen ----------------------------------------------------------------------------------
+const full = $('screen').getContext('2d'), view = $('view').getContext('2d');
+const shown = new Int32Array(2000);
+const colour = bits => `rgb(${bits & 1 ? 255 : 0},${bits & 2 ? 255 : 0},${bits & 4 ? 255 : 0})`;
+let big = kept.get('shape') ? kept.get('shape') === 'big' : matchMedia('(max-width:600px), (max-height:540px)').matches;
+let panelWas = '';
+
+function paint() {
+  const mem = machine.mem;
+  full.font = '600 19px ui-monospace,monospace'; full.textAlign = 'center'; full.textBaseline = 'middle';
+  let changed = false;
+  for (let i = 0; i < 2000; i++) {
+    const c = mem[0x8000 + i * 2], s = mem[0x8001 + i * 2];
+    if (shown[i] === (c | s << 8 | 0x10000)) continue;
+    shown[i] = c | s << 8 | 0x10000; changed = true;
+    const x = i % 80 * 12, y = (i / 80 | 0) * 28;
+    full.fillStyle = colour(s >> 3 & 7); full.fillRect(x, y, 12, 28);
+    full.fillStyle = colour(s & 7);
+    if (s & 0x80) { for (let b = 0; b < 8; b++) if (c >> b & 1) full.fillRect(x + (b >> 2) * 6, y + (b & 3) * 7, 6, 7); }
+    else if (c > 32 && c < 127 && s & 7) {       // a letter stays inside its cell
+      full.save(); full.beginPath(); full.rect(x, y, 12, 28); full.clip();
+      full.fillText(String.fromCharCode(c), x + 6, y + 14, 12);
+      full.restore();
+    }
+  }
+  if (!big || !changed) return;
+  view.imageSmoothingEnabled = false;
+  view.drawImage($('screen'), 2 * 12, 4 * 28, 48 * 12, 16 * 28, 0, 0, 576, 448);     // the picture
+  // a newly chosen view's name is just above the picture on the screen: here it goes over its top left
+  if (mem[0x8000 + (3 * 80 + 2) * 2 + 1] & 7) view.drawImage($('screen'), 2 * 12, 3 * 28, 6 * 12, 28, 0, 0, 6 * 12, 28);
+  let panel = '';                                  // and the words beside it, as text underneath
+  for (let row = 4; row < 20; row += 2) {
+    let line = '', ink = 7;
+    for (let column = 53; column < 76; column++) {
+      const c = mem[0x8000 + (row * 80 + column) * 2], s = mem[0x8001 + (row * 80 + column) * 2];
+      if (c > 32 && c < 127) { line += String.fromCharCode(c); ink = s & 7; } else line += ' ';
+    }
+    panel += `<span style="color:${colour(ink)}">${line.trimEnd().replace(/&/g, '&amp;').replace(/</g, '&lt;') || ' '}</span>\n`;
+  }
+  if (panel !== panelWas) $('panel').innerHTML = panelWas = panel;
+}
+function shape() {
+  $('screen').hidden = big; $('view').hidden = !big; $('panel').hidden = !big;
+  $('shape').textContent = big ? 'Real screen' : 'Big view';
+  shown.fill(0); panelWas = '';
+  if (machine) paint();
+}
+$('shape').addEventListener('click', () => { big = !big; kept.set('shape', big ? 'big' : 'real'); shape(); });
+
+// ---- the machine and its tapes -------------------------------------------------------------------
+let machine = null, number = +kept.get('tape') || 1, saves = null, finished = false, wanted = 0, last = null, running = false, loading = false;
+const queue = [], held = new Set();
+let hold = kept.get('hold') !== 'no';
+let speed = +kept.get('speed') || 1;
+
+const tapes = new Map((BUILT || []).map(t => [t.number, t]));
+async function tapeFor(n) {
+  if (tapes.has(n)) return tapes.get(n);
+  const stored = kept.get('built.' + n);
+  if (stored) { const t = JSON.parse(stored); tapes.set(n, t); return t; }
+  const t = await convert(n);
+  tapes.set(n, t); kept.set('built.' + n, JSON.stringify(t));
+  return t;
+}
+function keep() {
+  if (!machine) return;
+  const now = pack(machine.mem.subarray(SAVES));
+  if (now !== saves) kept.set('saves', saves = now);
+}
+// goingOn: the chapter before has just ended, so this one begins at once if it can, without its title.
+async function load(n, goingOn) {
+  if (loading) return;
+  loading = true;
+  try {
+    keep();
+    const name = LIST.find(t => t.number === n).tape;
+    $('busy').textContent = tapes.has(n) || kept.get('built.' + n) ? '' : `Making the tape ${name} from your copy…`;
+    const tape = await tapeFor(n);
+    const next = new cc8001.Machine(tape.zip ? await inflate(unpack(tape.zip)) : unpack(tape.bin), tape.load);
+    next.speed = speed;
+    if (goingOn && tape.comeson) next.cpu.pc = tape.load + 3;          // the program's own way on
+    saves = kept.get('saves');
+    if (saves) next.mem.set(unpack(saves), SAVES);
+    // The next part of the chapter is the next tape of the list. The next chapter's first is not always: 9A can go past 9B.
+    const part = LIST.find(t => t.number === n + 1);
+    const beyond = LIST.find(t => t.number > n && parseInt(t.tape.replace(/\D+/, ''), 10) !== parseInt(name.replace(/\D+/, ''), 10));
+    const goTo = t => () => { if (finished && t) { wanted = t.number; next.halt = true; } };
+    next.watch = new Map([[tape.onchapter, () => { finished = true; }], [tape.showtitle, goTo(part)]]);
+    if (tape.onnxt) next.watch.set(tape.onnxt, goTo(part));
+    if (tape.ontape) next.watch.set(tape.ontape, goTo(beyond));
+    machine = next; number = n; finished = false; wanted = 0; queue.length = 0; rung = 0;
+    kept.set('tape', n);
+    $('tape').textContent = `${chapterOf(name)} (${name})`;
+    $('pick').value = n;
+    $('over').hidden = true; $('busy').textContent = '';
+    shown.fill(0); paint();
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  } catch (error) {
+    $('busy').textContent = 'That tape did not load: ' + String(error.message || error).trim().split('\n').pop();
+  }
+  loading = false;
+}
+function tick(now) {
+  requestAnimationFrame(tick);
+  const passed = last === null ? 0 : Math.min(now - last, 100);
+  last = now;
+  if (!machine || loading || machine.left || document.hidden || $('menu').open) return;
+  try {
+    // in slices, so that each key of the queue is taken before the next comes
+    const end = machine.cpu.cycles + passed / 1000 * cc8001.HZ * speed;
+    while (machine.cpu.cycles < end && !machine.left && !wanted) {
+      if (queue.length && !(machine.pending & 4)) machine.press(queue.shift());
+      machine.run(Math.min(4000, end - machine.cpu.cycles));
+    }
+    paint();
+    if (machine.rings > rung) ring();
+    rung = machine.rings;
+  } catch (error) { $('busy').textContent = 'Stopped: ' + error.message; machine = null; return; }
+  if (wanted) load(wanted, true);
+  else if (machine.left) { keep(); $('oversay').textContent = 'The game has gone back to the operating system.'; $('over').hidden = false; }
+}
+setInterval(keep, 1000);
+addEventListener('pagehide', keep);
+document.addEventListener('visibilitychange', () => { keep(); last = null; });
+$('again').addEventListener('click', () => load(number));
+
+// ---- the bell ------------------------------------------------------------------------------------
+// The 8001 has one, of one pitch, which we do not know; the manual gives 150 ms.
+let audio = null, rung = 0, bell = kept.get('bell') !== 'no';
+// a browser lets a page make sound only after the player has touched it
+function unlock() { try { audio ||= new AudioContext(); if (audio.state === 'suspended') audio.resume(); } catch {} }
+for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, unlock, true);
+function ring() {
+  if (!bell || !audio) return;
+  const tone = audio.createOscillator(), volume = audio.createGain();
+  tone.type = 'square'; tone.frequency.value = 880; volume.gain.value = 0.04;
+  tone.connect(volume).connect(audio.destination);
+  tone.start(); tone.stop(audio.currentTime + 0.15);
+}
+
+// ---- keys ----------------------------------------------------------------------------------------
+const WALKS = [26, 25, 28];                       // left, right, look up: pressed again, each ends
+function down(code) {
+  if (!machine) return;
+  if (machine.left) { if (code === 90) load(number); return; }
+  if (WALKS.includes(code)) held.add(code);
+  queue.push(code);
+}
+function up(code) {
+  if (!held.delete(code) || !hold || !machine) return;
+  queue.push(32, ...held);                        // stop, then go on with what is still held
+}
+for (const button of document.querySelectorAll('.pad button')) {
+  const code = Number(button.dataset.code);
+  button.addEventListener('pointerdown', event => { event.preventDefault(); button.setPointerCapture(event.pointerId); button.classList.add('held'); down(code); });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    button.addEventListener(type, () => { button.classList.remove('held'); up(code); });
+  button.addEventListener('contextmenu', event => event.preventDefault());
+}
+const KEYS = {ArrowLeft: 26, ArrowRight: 25, ArrowUp: 28, ArrowDown: 10, ' ': 32};
+const codeOf = key => KEYS[key] ?? (/^[a-z]$/i.test(key) ? key.toUpperCase().charCodeAt(0) : null);
+addEventListener('keydown', event => {
+  if (!machine || $('menu').open || event.ctrlKey || event.metaKey || event.altKey) return;
+  const code = codeOf(event.key);
+  if (code === null) return;
+  event.preventDefault();
+  if (!event.repeat) down(code);
+});
+addEventListener('keyup', event => { const code = codeOf(event.key); if (code !== null) up(code); });
+addEventListener('blur', () => { for (const code of [...held]) up(code); });
+
+// ---- the menu ------------------------------------------------------------------------------------
+$('chapters').addEventListener('click', () => { keep(); $('menu').showModal(); });
+$('close').addEventListener('click', () => $('menu').close());
+$('go').addEventListener('click', () => { $('menu').close(); load(+$('pick').value); });
+$('speed').value = speed;
+$('speed').addEventListener('change', () => { speed = +$('speed').value; kept.set('speed', speed); if (machine) machine.speed = speed; });
+$('bell').checked = bell;
+$('bell').addEventListener('change', () => { bell = $('bell').checked; kept.set('bell', bell ? 'yes' : 'no'); });
+$('hold').checked = hold;
+$('hold').addEventListener('change', () => { hold = $('hold').checked; kept.set('hold', hold ? 'yes' : 'no'); });
+$('erase').addEventListener('click', () => {
+  if (!confirm('Erase every save and begin again?')) return;
+  kept.drop('saves'); saves = null; if (machine) machine.mem.fill(0, SAVES);
+  $('menu').close(); load(1);
+});
+for (const t of LIST) $('pick').add(new Option(`${chapterOf(t.tape)} (${t.tape})`, t.number));
+
+function start() {
+  $('load').hidden = true; $('game').hidden = false; $('help').hidden = false;
+  shape();
+  load(LIST.some(t => t.number === number) ? number : 1);
+}
+
+// ---- the page without the game's data: make each tape from the player's own zip ------------------
+// The project's own converter and assembler, run by Python in the browser.
+const UNZIP = `
+import io, os, sys, zipfile
+os.chdir('/m100'); sys.path.insert(0, '/m100/tools'); sys.dont_write_bytecode = True
+os.environ.pop('SALVADOR', None)
+z = zipfile.ZipFile('/copy.zip')
+names = {n.lower(): n for n in z.namelist()}
+found = []
+for low in names:
+    if low.endswith('data/npc.tbl'):
+        folder = low[:-len('data/npc.tbl')]
+        for exe in ('cave story.exe', 'doukutsu.exe'):
+            if folder + exe in names:
+                found.append((exe != 'cave story.exe', folder, exe))
+                break
+if not found:
+    raise SystemExit('PLAIN:That zip does not hold the free Cave Story (no data folder beside its program).')
+def japanese(folder):
+    raw = z.read(names[folder + 'data/head.tsc'])
+    key = raw[len(raw) // 2] or 249
+    plain = bytes(b if i == len(raw) // 2 else (b - key) % 256 for i, b in enumerate(raw))
+    return sum(b > 127 for b in plain) > 40
+english = [f for f in sorted(found) if not japanese(f[1])]
+if not english:
+    raise SystemExit('PLAIN:That is the Japanese game. This needs the English version.')
+_, folder, exe = english[0]
+for low, name in names.items():
+    if low.startswith(folder + 'data/') and not low.endswith('/') or low == folder + exe:
+        rest = 'Cave Story.exe' if low == folder + exe else name[len(folder):]
+        if '..' in rest or rest.startswith('/'):
+            continue
+        path = os.path.join('/game', rest)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'wb') as out:
+            out.write(z.read(name))
+`;
+const BUILD = `
+import json, os, runpy, sys
+for name in [n for n, m in sys.modules.items() if str(getattr(m, '__file__', '')).startswith('/m100/')]:
+    del sys.modules[name]                     # each tape begins afresh
+out = 'build' if NUMBER == 1 else 'build/%d' % NUMBER
+os.makedirs(out, exist_ok=True)
+sys.argv = ['export8001', '/game', out, str(NUMBER)]
+runpy.run_path('tools/export8001.py', run_name='__main__')
+sys.argv = ['asm', 'game/%s.asm' % TAPE, out + '/cave.bin', out + '/cave.json']
+runpy.run_path('tools/asm.py', run_name='__main__')
+`;
+let python = null;
+const later = () => new Promise(done => setTimeout(done, 60));
+function script(src) {
+  return new Promise((done, failed) => {
+    const tag = document.createElement('script');
+    tag.src = src; tag.onload = done; tag.onerror = () => failed(new Error('could not download Python; check the connection'));
+    document.head.append(tag);
+  });
+}
+// The player's zip is kept in the browser, for the tapes not made yet.
+function store(mode, act) {
+  return new Promise((done, failed) => {
+    const open = indexedDB.open('cs8001', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('files');
+    open.onerror = () => failed(open.error);
+    open.onsuccess = () => {
+      const files = open.result.transaction('files', mode).objectStore('files'), asked = act(files);
+      asked.onsuccess = () => done(asked.result);
+      asked.onerror = () => failed(asked.error);
+    };
+  });
+}
+async function snake(say) {                       // get Python ready, with the player's copy unpacked
+  if (python) return;
+  const copy = await store('readonly', files => files.get('zip')).catch(() => null);
+  if (!copy) throw new Error('choose your zip of the game again (Chapters, "a different copy")');
+  say('Getting Python (about 10 MB, the first time only)…');
+  if (!window.loadPyodide) await script(PYODIDE + 'pyodide.js');
+  const ready = await loadPyodide({indexURL: PYODIDE, stdout: () => {}, stderr: () => {}});
+  for (const [path, text] of Object.entries(SOURCES)) {
+    if (!path.startsWith('m100/')) continue;
+    ready.FS.mkdirTree('/' + path.slice(0, path.lastIndexOf('/')));
+    ready.FS.writeFile('/' + path, text, {encoding: 'utf8'});
+  }
+  ready.FS.writeFile('/copy.zip', new Uint8Array(copy));
+  say('Unpacking your copy…');
+  await later();
+  ready.runPython(UNZIP);
+  python = ready;
+}
+async function convert(n) {
+  const say = text => { $('progress').textContent = $('busy').textContent = text; };
+  const t = LIST.find(t => t.number === n);
+  await snake(say);
+  say(`Making the tape ${t.tape} from your copy. This takes a little while…`);
+  await later();
+  python.globals.set('NUMBER', n); python.globals.set('TAPE', t.tape.toLowerCase());
+  python.runPython(BUILD);
+  const out = '/m100/' + (n === 1 ? 'build' : 'build/' + n);
+  const names = JSON.parse(python.FS.readFile(out + '/cave.json', {encoding: 'utf8'}));
+  say('');
+  const found = {number: n, tape: t.tape, bin: pack(python.FS.readFile(out + '/cave.bin'))};
+  for (const key of ['load', 'onchapter', 'onnxt', 'ontape', 'showtitle', 'comeson']) found[key] = names[key];
+  if (found.ontape && names.tapefile) found.ontape += names.tapeplace - names.tapefile;
+  return found;
+}
+if (BUILT) start();
+else {
+  $('forget').hidden = false;
+  const forget = async () => {
+    for (const t of LIST) kept.drop('built.' + t.number);
+    await store('readwrite', files => files.delete('zip')).catch(() => {});
+    location.reload();
+  };
+  $('forget').addEventListener('click', forget);
+  if (kept.get('built.1')) start();
+  else { $('load').hidden = false; $('help').hidden = true; }
+  $('file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    $('progress').textContent = 'Reading your zip…';
+    try {
+      const bytes = await file.arrayBuffer();
+      await store('readwrite', files => files.put(bytes, 'zip'));
+      python = null;
+      const first = await convert(1);
+      tapes.set(1, first); kept.set('built.1', JSON.stringify(first));
+      start();
+    } catch (error) {
+      const plain = String(error.message || error).split('PLAIN:')[1];
+      $('progress').textContent = plain ? plain.trim() : 'That did not work: ' + String(error.message || error).trim().split('\n').pop();
+      $('busy').textContent = '';
+      python = null;
+      await store('readwrite', files => files.delete('zip')).catch(() => {});
+      event.target.value = '';
+    }
+  });
+}
+</script>
+</body>
+</html>

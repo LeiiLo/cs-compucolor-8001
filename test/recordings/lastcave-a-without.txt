@@ -1,0 +1,12 @@
+# title
+-20 z -9
+# puppy
+zx3 z2 xr3 r2 xr3 r2 xr -6 l2 -2 l2 -3 l2 -3 l2 -3 l2 -3 l2 -3 l2 -3 d2 -34 z2 - z2 - z2 -70
+zl5 l -5 xl3 l2 xl3 l2 xr3 r2 xr5 -3 d2 -31 z2 -51 z2 -73 z2 -30 z2 -41 z2 -69 z2 -92 z2 -38 z2
+-2
+# top
+xl3 l2 xl3 l2 xr3 r2 xr3 r2 xr3 r2 xr3 r2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 xr3 zxr2
+-105 zxr3 zr2 xr3 r2 xr3 r2 xr2 -7 l2 -3 l2 -3 l2 -3 l2 -3 l2 -3 l2 -3 d2 -34 z2 - z2 - z2 -138
+r6 -9 xr3 r2 xr3 r2 xr
+# leave
+xr3 r2 xr -2 d2 -69

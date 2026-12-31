@@ -1,0 +1,45 @@
+# title
+-20 z -10
+# talk
+zr12 r12 zr12 r12 zr12 r12 zr12 r -3 r11 zr12 r5 -33 z2 -149 z2 -28 z2 -54 z2 -78 z2 -53 z2 -25
+z2 -29 z2 -42 z2 -49 z2 -71 z2 -44 z2 -25 z2 -18 z2 -22 z2 -59 z2 -25 z2 -18 z2 -56 z2 -25 z2
+-76 z2 -45 z2 -20 z2 -10 z2 -26 z2 -31 z2 -9 z2 -28 z2 -10 z2 -56 z2 -68 z2 -12 z2 -50 z2 -49
+z2 -63 z2 -24 z2 -40 z2 -38 z2 -74 z2 -17
+# misery
+- x - x r xr r xr z zx z zx z zx z x zl zxl zl xl - x - x - x - x r xr r xr zru zxru zru zxru
+zru zxru zru zxru u xu u xu u xu u xu lu xlu lu xlu zu zxu zu zxu u xu u xu u xu u xu u xu u xu
+u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu lu xlu lu xlu lu xlu lu
+xlu u xu u xu u xu u xu u xu u xu lu xlu lu xlu u xu u xu zlu zxlu zlu zxlu u xu u xu zr zxr zr
+xr lu xlu lu xlu zlu zxlu zlu zxlu u xu u xu u xu u xu u xu u xu u xu u xu lu xlu lu xlu zu zxu
+zu zxu zl zxl zl zxl z zx z zx z zx z x r xr r xr -2
+# sue
+-3 z zx z x z zx z zx - x - x ru xru ru xru r xr r xr r xr r xr r xr r xr zr zxr zr xr l xl l
+xl r xr r xr r xr zr zxr - x - x l xl l xl - x - x r xr r xr r xr r xr ru xru ru xru ru xru ru
+xru u xu u xu u xu u xu u xu u xu zr zxr zr zxr ru xru ru xru zl zxl zl xl - x - x - x - x - x
+- x - x - x - x - x - x - x - x - x u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu u xu
+zl zxl zl zxl zlu zxlu zlu zxlu lu xlu lu xlu u xu u xu u xu u xu ru xru ru xru - x - x z zx z
+zx z zx z zx - x - x - x - x - x - x z zx z x - x - x - x - x - x z zx z zx z zx r xr r xr r xr
+zr zxr zr zxr zr zxr zl zxl zl zxl - x - x - x - x - x - x l xl l xl zl zxl zl xl - x - x - x -
+x - x z zx z zx z zx z zx z x - x - x ru xru ru xru r xr r xr - x - x - x - x - x - x - x - x -
+x -2
+# core
+-6 l xl l xl l xl zl zxl zl zxl zl zxl z zx z zx - x - x r xr r xr - x - x - x - x - x - x l xl
+l xl z zx z zx zlu zxlu zlu zxlu zlu zxlu zlu zxlu u xu u xu lu xlu lu xlu lu xlu lu xlu zru
+zxru zru zxru zru zxru zru zxru ru xru ru xru ru xru ru xru u xu u xu - x - x zl zxl zl zxl l
+xl l xl - x - x - x - x z zx z zx - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x r xr r xr z zx z x - x - x - x - x r xr r xr z zx z zx zr zxr zr xr z zx z zx
+r xr r xr r xr r xr ru xru ru xru ru xru ru xru ru xru ru xru ru xru ru xru ru xru ru xru zu
+zxu zu zxu zu zxu zu zxu zu zxu zu zxu lu xlu lu xlu l xl l xl l xl zl zxl - x - x - x - x - x
+- x - x - x - x - x - x - x - x - x - x - x - x - x zr zxr zr zxr - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x r xr r xr r xr zr zxr z zx z zx zu zxu zu zxu zu zxu zu zxu u xu u xu
+ru xru ru xru zu zxu zu zxu u xu u xu zru zxru zru zxru z zx z zx - x - x - x - x - x - x - x z
+zx r xr r xr z zx z x r xr r xr - x - x l xl l xl lu xlu lu xlu zlu zxlu zlu zxlu u xu u xu u
+xu u xu lu xlu lu xlu ru xru ru xru u xu u xu zu zxu zu zxu u xu u xu ru xru ru xru u xu u xu z
+zx z x zl zxl zl zxl l xl l xl r xr r xr - x - x - x - x - x - x l xl l xl z zx z x - x - x - x
+- x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x
+z zx zru zxru zru zxru zru zxru zru zxru l xl l xl l xl l xl r xr r xr r xr zr zxr zr zxr zr
+zxr z zx z zx - x - x - x - x - x - x l xl l xl - x - x - x - x - x - x - x - x - x - x zr zxr
+zr xr l xl l xl l xl l xl lu xlu lu xlu zlu zxlu zlu zxlu zu zxu zu zxu u xu u xu u xu u xu u
+xu u xu u xu u xu zu zxu zu zxu zlu zxlu zlu zxlu u xu
+# leave
+-265

@@ -1,0 +1,37 @@
+# title
+-20 z -10
+# talk
+zr6 r10 zr6 r10 zr6 r10 zr6 r10 zr6 r -23 z2 -29 z2 -98 z2 -51 z2 -78 z2 -61 z2 -56 z2 -50 z2
+-43 z2 -26 z2 -32 z2 -17 z2 -19 z2 -67 z2 -18 z2 -47 z2 -35
+# doctor
+r xr r xr z zx z x l xl l xl l xl l xl zr zxr zr xr - x - x - x - x - x z zx - x - x zl zxl zl
+zxl - x - x z zx z x l xl l xl l xl l xl - x - x - x - x - x - x l xl l xl zl zxl zl xl z zx z
+x z zx z zx zl zxl zl xl zl zxl zl xl - x - x zru zxru zru zxru r xr r xr - x - x l xl l xl l
+xl l xl - x - x z zx z zx zl zxl zl xl l xl l xl - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x r xr r xr z zx z zx zl zxl zl xl l xl l xl l xl l xl - x - x - x - x l xl l xl - x -
+x - x - x z zx z zx zl zxl zl xl - x - x - x - x - x - x - x - x - x - x - x z zx - x - x zr
+zxr zr xr - x - x l xl l xl - x - x l xl l xl l xl l xl - x - x r xr r xr r xr r xr z zx z x zr
+zxr zr zxr zu zxu zu zxu zu zxu zu zxu u xu u xu u xu u xu u xu u xu zlu zxlu zlu zxlu ru xru
+ru xru lu xlu lu xlu zl zxl zl zxl z zx z zx z zx z zx zl zxl zl zxl l xl l xl l xl l xl l xl l
+xl l xl zl zxl - x - x - x - x - x - x - x - x zl zxl zl zxl zl zxl zl xl - x - x - x - x - x -
+x zl zxl zl xl r xr r xr - x - x - x - x r xr r xr r xr r xr r xr r xr r xr zr zxr zr zxr zr
+zxr zr zxr r xr r xr r xr - x - x - x - x - x - x - x - x z zx z x r xr r xr r xr zr zxr r xr r
+xr l xl l xl l xl l xl l xl l xl - x - x ru xru ru xru zu zxu zu zxu r xr r xr zr zxr zr zxr z
+zx z x - x - x - x - x - x - x zl zxl zl xl zl zxl zl zxl l xl l xl - x - x r xr -33 z2 -58 z2
+-49
+# swollen
+- x - x - x - x - x - x u xu u xu z zx z x z zx z zx z zx z x - x - x r xr r xr r xr r xr - x -
+x - x - x z zx z x zr zxr zr zxr z zx z zx r xr r xr lu xlu lu xlu z zx z zx z zx z x - x - x -
+x - x - x - x l xl l xl - x - x zl zxl zl zxl l xl l xl z zx z x - x - x r xr r xr r xr r xr -
+x - x - x - x - x z zx r xr r xr r xr r xr - x - x l xl l xl - x - x l xl l xl - x - x - x - x
+- x z zx l xl l xl zr zxr zr zxr zl zxl zl zxl l xl l xl - x - x - x - x l xl l xl zl zxl zl
+zxl z zx z x r xr r xr - x - x r xr r xr z zx z x r xr r xr l xl l xl - x - x l xl l xl - x - x
+l xl l xl - x - x r xr r xr r xr r xr z zx z zx zl zxl zl zxl zl zxl zl xl l xl l xl - x - x -
+x - x - x - x z zx z zx z zx z zx - x - x zl zxl zl zxl l xl l xl r xr r xr - x - x z zx z x -
+x - x r xr r xr r xr r -48 z2 -212 z2 -57
+# hearts
+zxl6 zl2 xl6 l2 zxl7 zl2 xl6 l2 -7 r -3 r - r2 -3 r2 -3 r2 -3 r - r - r - r -3 r - r d2 -18 z2
+-27 z2 -8 z2 -21 z2 -71 z2 -28 z2 -27 z2 -3 d2 -24 z2 -38 z2 -15 z2 -2
+# leave
+zxl3 zl2 zxl3 zl2 xl3 l2 xl3 l2 zxl4 zl2 zxl3 zl2 xl3 l2 xr -22 l3 z4 - zu12 zl3 -7 l -4 l -4
+z4 -69

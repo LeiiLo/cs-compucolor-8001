@@ -1,0 +1,38 @@
+# title
+-20 z -9
+# first
+-12 xr3 r2 zxr3 zr2 xr3 r2 xr5 r2 xr3 r2 x3 -2 xr3 r xr3 r2 xl3 -16 xr3 r2 xr6 r2 zx3 zxl3 zl2
+xr6 r2 x3 xl3 l2 x3 xr3 r2 xr6 r2 xr3 r2 zxr4 zr2 xr3 r2 xr3 r2 zx3 z2 xl2 xr3 r2 zxr3 xr3 r2
+xr7 r2 xl3 zxr3 zr zxr3 zr2 xr6 r2 xr6 r2 x3 xl xr3 r2 xr3 xl3 l2 xr6 r2 xr2 zxr3 zr2 xr3 zxr3
+zr2 xr3 r2 zxr4 zr2 xr6 r2 xr3 r2 xl3
+# second
+xr3 r2 xr4 r xr3 r2 x6 -2 zxl3 zl2 xl3 xr3 r2 zxr6 zr2 xr3 r2 xr3 r2 x3 -2 zxr3 zr2 zxl3 zl2 x
+zxl3 zl2 xl3 l2 zxl xr3 r xr3 r2 xr3 r2 xr3 r2 zxr4 zr2 xr3 r2 xr3 r2 xr3 r2 zxr3 zr2 xl3 l2
+xl2 -41 xr3 r2 zxr6 zr2 zxr6 zr2 xr3 r2 xr3 r2 xr3 r2 xr2 xl3 l2 xl2 -6 xr3 r2 zxr4 zr2 zxr3
+zr2 xr3 r2 zx3 z2 xr3 r2 xr3 r xr3 r2 zxr4 zr2 xr3 r2 xr4 r2 xl3 l -6 xr3 r2 zxr3 zr2 zxr3 zr2
+zxr3 zr2 xr3 r2 xr5 r2 zxr3 zr2 zx3 z
+# shaft
+-6 zxr3 zr2 zxr3 zr2 zxr3 zr2 xr3 r2 xr3 r2 xr3 r2 xl2 xr3 r2 xr3 r2 x3 -2 xl3 l2 xr3 r2 xl3 l2
+xl3 l2 x3 -2 x3 -2 xl3 l2 x3 xr
+# middle
+xl3 l2 xl4 l2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 zx3 z2 xr3 r2 zxr3 zr2 x3 -2 zxl3 zl2 zx3 z2
+xl3 l2 zxl3 zl2 xl3 l2 xl5 l2 zxl3 zl2 zxl3 zl2 xl3 l2 xl3 l2 xr3 r2 xr xl3 l2 zxl3 zl2 xl3 l2
+xl3 l2 zx2 zxr3 zr2 xl3 l2 zxl3 zl2 zxl3 zl2 zxl3 zl xl3 l2 xl3 l2 xl3 l2 xl3 l2 xl3 l2 xr2 zx3
+z2 xl4 l2 xl3 l2 zxl3 zl2 zx3 z xl3 l2 xl3 zxl3 zl2 xl3 zxl4 zl2 zxl3 zxr3 zr2 xl6 l2 zxl3 x3
+-2 xl3 zx3 z2 xr3 r
+# button
+xl6 zxl6 zl2 zxl6 zl2 xl3 xr3 zxl3 xl6 l2 xl8 l2 zxl6 zl2 xl6 l2 xl6 l2 xl7 l2 xl6 l2 zxl6 zl2
+xr6 r2 zxl6 zl2 zxl6 zl2 xr6 r xl6 l2 zx6 z2 zx6 z2 xr6 r2 zxr6 zr2 zxl6 zl2 zxl6 zl2 zxl7 zl2
+xr3 zxl6 zl2 x4 zxl6 zl2 zxl6 zl2 xl6 l2 x6 -2 zxl6 zl2 zxl6 zl2 xr5 xl11 l2 xl6 l2 zxl6 zl2
+xr6 r xr zxl6 zl xl6 l2 xr8 r2 xl12 l2 xr4 x6 -2 zxl7 zl2 xr6 r2 xr zxl9 zl2 xl6 l2 xl4 -6 r2
+-2 r2 -3 r2 - r - r - r - r - r - r - r - r - r - r - r - r d2 -24 z -18 z -34
+# down
+xr3 r2 zxr3 zr2 xr3 r2 xr3 r xr3 r2 xr3 r2 xr3 r2 xr3 r2 zx3 z2 zx3 z2 zx3 z
+# lowest
+xr3 r2 xr3 r2 zxr3 zr2 zxr3 zr2 zxr3 zr2 xr3 r2 xr3 r2 xl3 l2 zxr3 zr2 zxr3 zr2 xr3 r2 zxr3 zr2
+xr3 r2 zxr3 zr2 xr3 r2 xr3 r2 zxr4 zr2 xr3 r2 xr5 r2 xr xl3 l2 xr3 r2 xr3 r2 zxr3 zr2 xl3 l2
+xr3 r2 xl4 zxr3 zr2 zxr3 zr2 xr3 r2 zx zxr3 zr2 xl3 l2 xr4 r2 zxr3 zr2 zx3 z2 xr3 r2 xr3 r2 xr3
+r2 zxr4 zr2 xr3 r2 zxr xr4 r2 xr3 r2 xl3 l2 zxr3 zr2 zxr3 zr2 xr5 r2 xr3 r2 xr3 r2 zxr3 zr2
+zxr3 zr2 xr3 r2 zxr3 zr2 xr3 r2 zxr12 xr3 r2 xr3 r2 xl
+# out
+zxr3 zr2 zxr3 zr2 xr3 r2 xr3 r2 xr2 -2 d2 -30 z - z - z -30 z -8

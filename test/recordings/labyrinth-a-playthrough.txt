@@ -1,0 +1,106 @@
+# title
+-20 z -10 z -12 z -43 z -27 z -55
+# shaft
+-15 s -2 s -2 s -2 xl3 l2 zxl3 zl2 xl3 l2 xl3 l zx3 z2 xl3 l xl3 l zxl4 zl2 zxl3 zl2 xr3 r2 x3
+-2 zx3 z2 zxl3 zl2 x3 -2 zxr3 zr xl3 l2 xr3 r2 zxr3 zr2 zxr3 zr2 x3 -2 zxr5 zr2 xr3 r2 zx3 xl3
+l2 zx3 xl3 -6 l xl l xl z zx z zx - x - x r xr r xr r xr r xr zl zxl zl xl l xl l xl r xr r xr
+- x - x - x - x - x - x - x - x - x - x - x - x - x - xh - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x - x -
+x xr3 r2 xl r2 zr15 -12 z zx z x - x - x - x - x - x - x zl10 l3 r6 -6 zl20 l r2 -10
+# left
+zl20 l2 -12 u xu u xu - x - x r4 zl10 l2 r2 -10 xl3 l2 zxl3 zl2 zxr3 zr2 zx3 z2 -2 zr15 -12
+# right
+r3 zr20 r2 l2 -21 r8 zr10 -12 zl18 -12 zl15 r2 -10
+# upper
+zl10 r2 -10 zl14 r2 -10 zl15 -12
+# capsule
+xr4 r2 zxl4 xl4 l2 xl2 x4 - xl4 l2 xr5 r2 xr4 r2 zx4 z2 xl -2 d2 -77 z -33 z -2 x4 -2 zx zxr4
+zr2 zxr4 zr2 xl4 zxl4 zl2 xr4 r2 x4 -2 zxl4 zl2 zx4 z2 xr4 r2 zxl2 xr4 r x4 -2 zxr4 zr2 zxr4
+zr2 xl4 -13 xr4 r xr -12 l8 zr9 zl -12
+# blocks
+zxl3 zl2 xl5 l2 -88 xr3 r2 zx zxr3 zr2 zxr3 zr2 zxr3 zr2 xr h -34 xl3 l2 zxl4 zl2 xr3 r2 xr3 r
+xr
+# ride
+xl3 l2 zxl5 zl2 zxl3 zl2 xr4 -70 xl3 l2 xr3 r2 zx3 z2 zxl3 zl2 xl2 xr
+# second
+zxl4 zl xh x3 -2 xr
+# third
+zx6 z2 xl5 l2 xl5 l2 x5 -2 xl5 l2 xl5 l2 x5 -2 zxr5 zr2 xr9 r2 xl5 l2 xl x4 zxl5 zl2 xl5 l2 xr5
+xl5 l2 zxl5 zl2 zxr5 zr xr
+# switch
+xr3 r2 xl3 l2 xl2 x3 -2 xr5 r2 zxr3 zr2 xr3 r2 xr3 r2 xr3 -6 l - l - l - l - l -3 l2 -3 l2 -3 l
+- l -3 l2 - l -2 d2 -31 z - z - z -122
+# down
+xl5 l2 xl5 l2 xl5 l2 xl5 l2 xr5 r x5 -2 xr5 r2 xl8 l2 xl5 l2 xr5 r2 x5 -2 zxl5 zl2 zx5 z2 xl5
+l2 xr5 r2 zx9 z2 xl5 l2 zx5 z2 zxr5 zr2 zx3 xr10 r2 x5 -2 zx5 z2 xl5 l2 zx5 z2 xr5 r2 zx5 z2
+xl9 l2 xr5 xl5 l2 x xl5 xr5 r2 xr5 r2 xl10 -5 r2 -3 r2 -3 d2 -15
+# hut
+-2 xl3 l2 zxl3 zl2 zxl3 zl2 xl3 l2 xl5 l2 x3 - xr4 r2 xl3 l2 xl3 l2 xl3 l2 zxl3 zl2 xl3 l2 zxl3
+zl2 xl3 l2 zxl3 zl2 xl3 l2 xr3 r2 zxr3 zr2 zx3 z2 xr3 r2 zxr3 zr2 xr3 r2 zxr3 zr2 xr3 r2 xr3 r2
+zxl3 zl zx3 z2 xl3 l2 zxl3 zl2 zxl3 zl2 xl3 l2 xl3 l2 zxl3 zl2 xl3 l2 zx3 z2 x3 -2 xl3 l2 xl3
+l2 xl3 l2 xl3 l2 xl3 l2 zxr3 zr2 xr3 r xr3 r2 xr3 xl3 l2 zxl3 zl2 x3 -2 zxr3 zr2 xr4 r2 xl3 l2
+zx zxl3 zl2 x3 -2 xr3 r2 zxr4 zr2 zxr3 zr2 xr3 r2 -6 l - l2 -3 l2 -3 l - l - l - l - l - l - l
+- l - l - l - l - l d2 -14
+# shop
+-11 xr3 r2 zxr3 zr2 xr3 r2 xr3 r2 zxr3 zr2 xr3 r2 xl3 l2 zxr3 zr2 zxr3 zr2 zxr3 xr3 r2 xr3 r2
+xl xr3 r2 xl zxr3 zr2 xr3 r xr3 r2 zxr6 zr2 zxr3 zr2 xr2 zxr3 zr2 zxr3 zr2 xr3 r2 xr3 r2 xr3 r2
+xr3 r -2 d2 -15 xr3 r2 zxr3 zr2 zxr3 zr2 xr3 r2 xr3 r2 xr5 r2 xr3 r2 zxr3 zr2 xr5 r2 zxr4 zr2
+xr3 r2 xr3 r2 xr2 -7 l -3 l - l -3 l -3 l2 -3 l -3 d2 -18 z -6 z -26 z -6 z -44 z -6 z -37 z
+-24 z -11 z -26 z -75 z -30 z -46 z -2 xl3 l2 zxl4 zl2 xlh xl2 l2 zxl3 xl3 l2 xl3 l2 xl3 l2 zx3
+z2 xl3 l2 zxr3 zr2 zxr3 zr2 zx3 z2 xl3 l2 zxr3 zr xr3 r2 xr3 r2 xr3 r3 zxl2 zl2 zxl3 zl2 xr3 r2
+xr3 r2 xl3 l2 x3 -2 zxl3 zl2 zx3 z2 xl3 l2 zxr3 zr2 zxr3 zr2 xr3 -2 d2 -23 z - z - z -18 z -2
+xl3 l2 xl3 l2 xl5 l2 xl3 l2 zxl4 zl2 xl3 l2 xl3 l2 xl3 l2 xl3 -7 r - r - r - r - r - r - r - r
+- r -3 r2 - r - r -3 r -3 r d2 - xr3 r2 xl5 l2 xr4 r2 xl2 -2 d2 -15
+# hall
+-14 r xr r xr r xr r xr l xl l xl r xr r xr zxr3 zr2 xr3 r2 xr3 r x3 -2 zxr6 zr2 xl3 l2 xl3 l2
+x3 -2 zxl4 zl2 zxl3 zl2 xr3 r xr3 r2 zxr3 xr3 r2 xl5 l2 xl3 l2 zxl3 zl2 zxl3 zl2 xr3 r xr3 r2
+zxr3 xr3 r2 xl3 xr3 r2 xr4 r2 xr3 r2 xr2 zxr3 zr2 x3 xl3 xr3 r2 zxr3 xr3 r2 xr3 r2 xr zxr3 zr2
+zxl3 zl2 xr3 r2 zxr3 zr2 zxr3 zr2 xr3 r2 xl3 zxr3 zr2 xr3 zx3 z2 xl6 xr3 r2 zxr3 zr2 xr3 r2
+zxr4 zr2 xr3 zxr3 zr2 xr4 r2 x3 - xl xr6 r2 zxr xr5 r2 xr3 r2 xr3 r zxr3 zr2 zxr3 xr3 r2 xr3 r2
+xl3 zxr3 zr2 xr3 zxr3 zr2 xr3 r2 xr3 -2 dh d -15
+# camp
+-21 xr3 r2 xr6 r2 xr3 r2 xr2 -7 l -3 l - l - l2 - l - l -3 l2 -3 l - l - l - l -3 l - d2 -23 z
+-37 z -54 z -67 z -39 z -60 z -26 z -2 xr3 r2 zxr3 zr2 zxr3 zr2 xr3 -6 l - l - l - l - l - l -
+l - l - l - l - l - l - l - l - l - l - l - l d2 -22 z - z - z -24 z -39 z -8 xl3 l2 xl3 l2 xl3
+l2 zxl3 zl2 zxl3 zl2 xr3 - d2 -23 z - z - z -18 z -2 xl3 l2 zx3 z2 xr3 x3 -2 zxl3 zl2 zxl3 zl2
+xr4 - d2 -14
+# clinic
+-21 xl5 l2 zx xl2 xr5 r2 xl6 l2 zx5 z2 x5 -2 xl5 l2 zxl5 zl xl5 l2 zx5 z2 xr6 r2 zxr6 zr2 zxr5
+zr2 xl3 xr5 r x5 -2 zxl5 zl2 xr5 r xr5 r2 xl8 l2 zxl5 zl2 xr5 r2 zx6 z2 xl5 l2 zxr5 zr2 zx5 z
+xr5 r2 xl5 l2 zxr5 zr2 x5 -2 zxl5 zl2 xl5 l2 zxr5 zr2 zxr3 xr5 r2 zxr5 zr2 zxr5 zr2 xr5 xl4
+zxl5 zl2 xl5 l2 xr4 xl5 zxl6 zl2 zx6 z2 xr xl9 l2 xl2 -2 d2 -27 z -14
+# ghost
+zxl5 zl2 xl5 l2 xl5 l2 xl2 -6 r - r - r - r - r - r - r - r - r - r - r - r - r - r - r - r - r
+- r d2 - xr5 r2 xl5 l2 xr2 - d2 -33 z -74 z -2 l xl l xl - x - x zu zxu zu zxu z zx z x - x - x
+ru xru ru xru ru xru ru xru lu xlu lu xlu z zx z x zr zxr zr zxr zl zxl zl zxl u xu u xu r xr r
+xr zlu zxlu zlu zxlu - x - x r xr r xr zr zxr zr zxr z zx z x - x - x - x - x - x - x - x - x
+zlu zxlu zlu zxlu zru zxru zru zxru zu zxu zu zxu ru xru ru xru lu xlu lu xlu ru xru ru xru r
+xr r xr zl zxl zl zxl - x - x - x - x - x - x - x - x - x - x - x - x - x - x -4
+# medicine
+- xr4 r2 zxr2 x xr4 r2 xr6 r2 xr -3 d2 -15 xr4 r2 zxr4 zr2 xr4 r2 xr7 r2 xr4 r2 zx5 z2 xl2 xr4
+r2 xr4 r2 xl4 l2 xr7 r zxr7 zr xr5 r2 xr4 r2 -2 d2 -15 xr4 r2 xr4 r xr4 r2 xr4 r2 xr4 r2 xr4 r2
+xr -6 l - l - l - l - l - l - l - l - l - l - l - l - l -3 l - l - l - d2 -22 z - z - z -24 z
+-39 z -8 xl4 l2 zxl4 zl2 xl4 l2 xl2 -7 r -3 r2 -3 r2 - r - r - r -3 r - r - r - r - r - r - r -
+d2 -23 z -37 z -30 z -24 z -43 z -35 z -2
+# curly
+xr4 r2 xr4 r2 xr2 -6 l - l - l - l - l - l - l - l - l - l -2 l - l - l -3 l - l - l - d2 -39 z
+-83 z -30 z -66 z -23 z -61 z -2 xl4 l2 xl4 l2 zx4 xl4 l2 zxr4 zr2 xr4 xl4 l xl2 -5 r - r -2 r2
+-3 d2 -23 z - z - z -18 z -2
+# out
+xl5 l2 xr5 r2 zxl6 zl2 zxl5 zl2 - d2 -14
+# line
+-16 xl5 l2 xl5 l2 xl5 l2 x xl5 l2 zx zxl5 zl2 zx5 z2 zx5 z2 xl5 l2 zxr5 x5 -2 xr xl5 l xl5 l2
+xr5 r2 xr5 r zxr6 zr2 zxr5 zr2 xl3 xr5 r2 zxl6 zl2 zxl5 zl2 xr3 xl4 x5 -2 zxl5 zl2 zx5 z2 xl5
+l2 zxr6 zr2 zxr5 zr2 xr5 r2 zxr5 zr2 xr8 r2 xl3 xr10 r2 xr5 r2 zxl4 xl3 xr5 r2 xr6 r2 zx2 xl5
+l2 zx5 z2 zxl x5 -2 zxl5 zl2 xr7 r2 xl10 l2 zxr5 zr2 x5 -2 zxl5 zl2 xr5 r xr zxr5 zr2 x10 -2
+zxr5 zr2 zx5 z2 xr7 r2 x5
+# lifts
+xr4 zx3 xl xr9 r2 xr4 -38 r6 zr4 z5 zl7 r4 -45 zxr5 zr2 xl5 l xl2 zx5 z2 xr3 zx5 z2 xr5 r2 xl5
+l2 xr5 r2 x2 xl5 l2 xr5 r2 x5 -2 zxl5 zl2 x5 - zxl5 zl2 xr5 r2 zxr6 zr2 zx5 z2 xr5 r2 xl9 l2 x5
+-2 xr2 xl5 l2 x5 xr5 r2 x zxl5 zl2 x9 -2 zxr6 zr2 zx5 z2 xl2
+# next
+xr3 r2 xr3 r -27 z -58 z - z - z - z -68

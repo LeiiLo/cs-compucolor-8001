@@ -1,0 +1,17 @@
+# title
+-20 z -52 z2 -103 z2 -72 z2 -43 z2 -59 z2 -32 z2 -77 z2 -52 z2 -53 z2 -32 z2 -32
+# down
+xl4 l2 zxl4 zl2 xl4 l2 xl4 l2 zxl4 zl2 xl4 l2 xl4 l2 zxl4 zl2 xl4 l2 xl4 l2 zx4 z2 xr4 r2 xr3
+-15 xr4 r2 xl4 l2 xl4 l xl4 l2 xr4 r2 -15 zxl4 zl2 xl4 l2 xr4 r2 xl4 l2 xl4 l2 xl -30 z2 -55 z2
+-20
+# rocks
+l15 -3 l3 -3 zl3 l6 r -2 r -2 l24 - zl2 l42 -3 l15
+# west
+l3 - zl2 l3 zl3 l6 - zl2 l3 r -8 l3 - zl2 -3 l6 - zl2 l12 -3 l3 zl3 l30 - zl2 l6 r -5 l12 - zl2
+l9 - zl2 l9 - zl2 l3 r -5 r -2 zl3 l12 zl3 - zl5 l18 zx3 z2 x3 xl3 l2 xr6 r2 zx3 zxl3 zl2 zx3
+z2 xl4 l2 xr3 r2 zx x3 - xl3 l2 xl3 x3 -2 zxr6 zr2 zx3 x3 -2 zxl3 zl2 zxl2 zx3 z2 x3 xl3 l2
+zxl3 xl3 l2 xr3 -84 z2 -68 z2 -15 z2 -28 z2 -38
+# leap
+l7 zl13 l7 zl9
+# leave
+-77 z -44 z -91 z -419 z -42 z -24 z -73 z -16 z -27 z -18 z -22 z2 -88 z2 -26 z2 -8

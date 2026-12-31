@@ -1,0 +1,102 @@
+--- a/src/Backends/Platform/Null.cpp
++++ b/src/Backends/Platform/Null.cpp
+@@ -6,6 +6,79 @@
+ #include <string>
+ 
+ #include "../../Attributes.h"
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../../ArmsItem.h"
++#include "../../Boss.h"
++#include "../../Bullet.h"
++#include "../../Flags.h"
++#include "../../Game.h"
++#include "../../Map.h"
++#include "../../MyChar.h"
++#include "../../NpChar.h"
++#include "../../Stage.h"
++#include "../../TextScr.h"
++
++// Oracle driver. Commands on stdin, one per line, run in order:
++//   keys NAME N    hold keys (any of l r u d z x, or - for none) for N ticks
++//   warp S E X Y   go to stage S running event E at tile X,Y
++//   put X Y XM YM    move the player there (1/512 pixel), standing on nothing
++//   clear            remove every object
++//   attr X Y          print the kind of a tile
++//   arms CODE AMMO | npc TYPE X Y (tiles) | log 0|1 | flag N | end
++//   do TYPE ACT D S   have every object of a type begin an act, facing D (0 or 2), hit S ticks ago
++//   hit TYPE S       have every object of a type be as if hit S ticks ago
++//   event TYPE N     give every object of a type this event | life N   and he has this much life
++//   level N          of the weapon in his hand
++//   boss ACT LIFE     tell the stage's boss to begin an act, with so much life, or as he has if 0
++//   has TYPE N       every object of a type has this much life
++static bool logging; static int left; static char held[16] = "-"; static long tick;
++static void Report(void)
++{
++	printf("%ld s%d x%d y%d xm%d ym%d f%x life%d shock%d run%d script%d air%d", tick, gStageNo, gMC.x, gMC.y, gMC.xm, gMC.ym, gMC.flag, gMC.life, gMC.shock, g_GameFlags, gTS.mode, gMC.air);
++	for (int i = 0; i < NPC_MAX; ++i)
++		if (gNPC[i].cond & 0x80)
++			printf(" |%d#%d x%d y%d act%d w%d c%d life%d d%d", gNPC[i].code_char, i, gNPC[i].x, gNPC[i].y, gNPC[i].act_no, gNPC[i].act_wait, gNPC[i].count1, gNPC[i].life, gNPC[i].direct);
++	// The parts of the stage's boss are of types 1000 on: w is its picture, and c whether the part can be shot.
++	for (int i = 0; i < BOSS_MAX; ++i)
++		if (gBoss[i].cond & 0x80)
++			printf(" |%d#%d x%d y%d act%d w%d c%d life%d d%d", 1000 + i, i, gBoss[i].x, gBoss[i].y, gBoss[i].act_no, gBoss[i].ani_no, (gBoss[i].bits & 0x20) != 0, gBoss[i].life, gBoss[i].direct);
++	printf(" level%d exp%d", gArmsData[gSelectedArms].level, gArmsData[gSelectedArms].exp);
++	for (int i = 0; i < BULLET_MAX; ++i)
++		if (gBul[i].cond & 0x80)
++			printf(" >%d x%d y%d d%d c%d i%d", gBul[i].code_bullet, gBul[i].x, gBul[i].y, gBul[i].direct, gBul[i].count1, i);
++	printf("\n");
++}
++static void Step(void)
++{
++	char line[128], op[16]; int a, b, c, d;
++	if (logging) Report();
++	++tick;
++	while (left == 0)
++	{
++		if (!fgets(line, sizeof line, stdin) || sscanf(line, "%15s", op) != 1 || !strcmp(op, "end")) { fflush(stdout); _Exit(0); }
++		if (sscanf(line, "keys %15s %d", held, &a) == 2) left = a;
++		else if (sscanf(line, "warp %d %d %d %d", &a, &b, &c, &d) == 4) { TransferStage(a, b, c, d); if (!b) g_GameFlags = 3; }
++		else if (sscanf(line, "put %d %d %d %d", &a, &b, &c, &d) == 4) { gMC.x = a; gMC.y = b; gMC.xm = c; gMC.ym = d; gMC.flag = 0; gMC.air = 1000; }
++		else if (!strcmp(op, "clear")) memset(gNPC, 0, sizeof gNPC);
++		else if (sscanf(line, "arms %d %d", &a, &b) == 2) AddArmsData(a, b);
++		else if (sscanf(line, "npc %d %d %d", &a, &b, &c) == 3) SetNpChar(a, b * 0x2000, c * 0x2000, 0, 0, 0, NULL, 0);
++		else if (sscanf(line, "do %d %d %d %d", &a, &b, &c, &d) == 4) { for (int i = 0; i < NPC_MAX; ++i) if (gNPC[i].cond & 0x80 && gNPC[i].code_char == a) { gNPC[i].act_no = b; gNPC[i].direct = c; gNPC[i].shock = d; } }
++		else if (sscanf(line, "hit %d %d", &a, &b) == 2) { for (int i = 0; i < NPC_MAX; ++i) if (gNPC[i].cond & 0x80 && gNPC[i].code_char == a) gNPC[i].shock = b; }
++		else if (sscanf(line, "event %d %d", &a, &b) == 2) { for (int i = 0; i < NPC_MAX; ++i) if (gNPC[i].cond & 0x80 && gNPC[i].code_char == a) gNPC[i].code_event = b; }
++		else if (sscanf(line, "life %d", &a) == 1) gMC.life = gMC.max_life = a;
++		else if (sscanf(line, "has %d %d", &a, &b) == 2) { for (int i = 0; i < NPC_MAX; ++i) if (gNPC[i].cond & 0x80 && gNPC[i].code_char == a) gNPC[i].life = b; }
++		else if (sscanf(line, "boss %d %d", &a, &b) == 2) { SetBossCharActNo(a); if (b) gBoss[0].life = b; }
++		else if (sscanf(line, "level %d", &a) == 1) gArmsData[gSelectedArms].level = a;
++		else if (sscanf(line, "equip %d", &a) == 1) gMC.equip = a;
++		else if (sscanf(line, "log %d", &a) == 1) logging = a;
++		else if (sscanf(line, "attr %d %d", &a, &b) == 2) printf("attr %d %d %d\n", a, b, GetAttribute(a, b));
++		else if (sscanf(line, "flag %d", &a) == 1) printf("flag %d %d\n", a, GetNPCFlag(a) != 0);
++		else { fprintf(stderr, "bad line %s", line); _Exit(2); }
++	}
++	--left;
++}
+ 
+ bool Backend_Init(void (*drag_and_drop_callback)(const char *path), void (*window_focus_callback)(bool focus))
+ {
+@@ -66,7 +135,18 @@
+ 
+ void Backend_GetKeyboardState(bool *keyboard_state)
+ {
+-	(void)keyboard_state;
++	Step();
++	memset(keyboard_state, 0, sizeof(bool) * BACKEND_KEYBOARD_TOTAL);
++	for (const char *k = held; *k; ++k)
++		switch (*k)
++		{
++			case 'l': keyboard_state[BACKEND_KEYBOARD_LEFT] = true; break;
++			case 'r': keyboard_state[BACKEND_KEYBOARD_RIGHT] = true; break;
++			case 'u': keyboard_state[BACKEND_KEYBOARD_UP] = true; break;
++			case 'd': keyboard_state[BACKEND_KEYBOARD_DOWN] = true; break;
++			case 'z': keyboard_state[BACKEND_KEYBOARD_Z] = true; break;
++			case 'x': keyboard_state[BACKEND_KEYBOARD_X] = true; break;
++		}
+ }
+ 
+ void Backend_ShowMessageBox(const char *title, const char *message)

@@ -1,0 +1,23 @@
+# title
+-20 z -26 z2 -43 z2 -35 z2 -7
+# stairs
+-2 zx3 z2 xl3 l xl3 l2 x3 - zxl4 zl2 x3 xl3 l2 zxl zx xl zxl xl zxl3 zl2 xl3 l xl3 l2 zxl4 zl2
+xl3 l2 xr6 r2 zx3 z2 xl4 l2 xl3 l2 zxr x zxr4 zr2 xr zx4 z2 zx3 z2 xr3 r2 xr
+# passage
+-70 z2 -24 z2 -69 z2 -2 xr3 r xr3 r2 zxr zx3 z2 xr3 r2 xr3 r2 xr5 r2 xr3 r xl3 l2 xl3 l2 xr3 r2
+xr3 xl3 l xr
+# shaft
+-5 zl3 l18 zl l zl2 l zl l zl2 l zl2 l zl3 l zl l3 r5 -3 r8 l10 - r15 l9 - r17 l7 - r15 zr5 r3
+l3 d -28 z2 -30 z2 -2 zxl4 zl2 xr3 zxr xr4 r2 zxr3 zr2 zxr3 zr2 zxr3 zr2 xr3 r2 -60 z2 -51 z2
+-45 z2 -2 xr2 -5 l -3 l2 -3 l2 -3 l2 -3 d2 -15 z2 -46 z2 -2 xr3 r2 xr -2 d2 -15
+# hall
+zxr3 zr2 xr3 zxr3 zr2 zxr3 zr2 zxr3 zr2 zxr xr3 r2 xr7 r2 zxr4 zr2 xr6 r2 zxr6 zr2 xr3 r2 zxr4
+zr2 xr3 r zxr4 zr2 zxr6 zr2 zxr3 xl3 l xr3 zxr4 zr2 xr3 xl3 l2 zxr4 zr2 zxr6 zr2 xr4 r2 xr3 r2
+zxl xl zxr4 zr2 zxr6 zr2 xr4 r2 zxr xr zxr4 zr2 zxr6 zr2 xr3 r2
+# ruin
+zxr4 zr2 xr6 r2 xr zxr xl xr3 r2 xr3 xl3 l2 zxr xr zx3 z2 xr3 zxr x4 -2 xr3 r2 zxr4 zr2 xr xl3
+zx zxr3 zr2 xr4 r2 zxr2 -69 z2 -40 z2 -43 z2 -2 zxr4 zr2 zxr3 xr3 r2 xr7 r2 xr3 xl2 zxr3 zr2
+zxr6 xr3 r2 xr3 r2 xr3 r2 zxr4 zr2 zxr3 xr3 r2 zxl xr zxr xr4 r2 xr6 zxr xr4 r2 zxr4 zr2 xr3 r
+zxr4 zr2 zxr3 xr4
+# leave
+zxu2 xr3 r2 zxr4 zr2 zxr3 x xr3 r2 xr3 r -93 z -76 z -19 z -82 z -69

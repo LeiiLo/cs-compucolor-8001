@@ -1,0 +1,11 @@
+# title
+-20 z -52 z2 -103 z2 -72 z2 -43 z2 -59 z2 -32 z2 -77 z2 -52 z2 -53 z2 -32 z2 -32
+# down
+zxl4 zl2 xl4 l2 zxl4 zl2 zxl4 zl2 xl4 l2 zxl7 zl2 xl4 l2 zx4 z2 zx4 z2 xr4 r2 xr4 r -15 xr4 r2
+xl4 l2 xl4 l xl4 l2 xr4 r2 -15 zxl4 zl2 xl4 l2 xr4 r2 x4 -2 zxl5 -30 z2 -55 z2 -20
+# rocks
+zl3 - zl5 l12 zl3 -3 l3 -3 l6 - zl5 - zl2 - zl2 - zl2 - zl2 - zl2 r -2 l9 zl3 l9 zl6 l3 r -2
+# prefab
+xl4 l -6 r2 -3 r2 -3 r2 -3 r2 -3 r2 -3 r2 -3 r2 -3 d2 -15
+# leave
+xl4 l2 xr4 r2 xr -32

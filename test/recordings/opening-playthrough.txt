@@ -1,0 +1,49 @@
+# title
+-20 z -33 z -128 z -17 z -15 z -14 z -61 z -54 z -46 z -30 z -2
+# start
+r6 zr6 r7 - d2 -22 z - z - z -18 z -2 l6 zl6 l6 z6 -6 zr12 r5 - d2 -8
+# capsule
+l6 zl6 l6 zl6 l18 r6 zl12 l18 zl6 l18 zl12 - d2 -76 z -33 z -2
+# gun
+r12 l6 zr6 -6 r54 zr12 r6 zr6 r18 zr6 r6 -6 zr6 r12 zr6 r7 - d2 - l6 - d2 -8 r6 zr6 r13 - d2
+-24 z -76 z -38 z -165 z -17 z -33 z -22 z -32 z -2 l6 zl6 l12 r - d2 -8
+# cave
+zr6 l6 z6 zl6 zr6 z6 zl6 z6 zl6 zr6 r6 zl6 -6 r6 l6 -6 zl6 l6 zr6 l6 r6 -6 l6 r6 l18 -6 zr6 l6
+z6 r6 l6 z6 zl6 z6 r6 l6 z6 -12 l30 zl12 l12 z6 l18 zl6 l6 -6 zl6 l6 z6 l6 -6 zl6 r6 zr6 r6 z6
+-6 zr12 z6 r6 zr12 r6 zr12 r6 zr18 r8 xr4 r2 zr6 xr4 r26 zl6 xr4 r2 xr4 r2 zl6 xr4 r2 zxr4 zr2
+xr4 r2 xl - d2 -21 z -30 z -34 z -79 z -40 z -48 z -56 z -19 z -37 z -45 z -27 z -28 z -16 z
+-46 z -48 z -57 z -20 z -23 z -32 z -61
+# map
+r6 zr6 r18 zr6 r12 zr6 r30 zr12 -6 zr6 r18 - d2 -24 z -76 z -34 z -110 z -2 w -30 w
+# save
+zl6 l42 zl18 z6 l12 zl6 r6 z6 zr6 l6 zr6 zl6 -6 z6 zr6 r6 z6 zl6 r6 zl6 zr6 l6 zr12 l6 z6 l6
+zr6 r7 - d2 - l6 - d2 -8 l10 - d2 -22 z - z - z -18 z -2 r10 - d2 -8
+# locket
+z6 zl6 l12 zl6 l12 zl6 l18 zl12 l4 - d2 -8 l6 zl6 l6 zl6 l3 -5 zl6 l24 zl6 l12 zl12 l30 zl6 l9
+- d2 -38 z -79 z -2 r12 zr6 r18 zr12 r12 zr6 r12 zr6 z6 -6 zr6 r6 zr12 r6 zr6 r5 -11 z -26 r6
+zr6 r17 - d2 - l5 - d2 -36 z -12 z -52
+# toroko
+r12 zr6 r12 zr6 r36 zr6 r6 zr12 r36 - d2 -8 r15 -18 z -2 l2 xl l3 xl l r2 xr r3 xr r3 xr r3 xr
+r3 xr r3 xr r -10
+# balrog
+r9 - d2 - l6 - d2 -15 z -25 z -12 z -11 z -53 z -21 z -56 z -52 z -35 z -45 z -10 z -20 z -27 z
+-27 z -12 z -43 z -81 z -23 z -101 z -29 z -41 z -21 z -98 z -14 z -25 z -53 z -12 z -56 z -23
+z -17 z -19 z -47 z -14 z -31 z -44 z -18 z -33 z -33 z -43 z -12 z -27 z -37 z - z - z -17 z
+-2 xl l xl l xl l xl - x - x - x - x - x - x - x - x - zxl zl zxl zl zxl zl zxl zl zxl zl xl l
+xl l xr - x r xr r xr r xr r x - x - x - x - x - x - x zr zxr zr zxr zr zxr zr zxr zr zxr r xl
+- x l xl l xl l xl l xl l xl l xl l x r xr r xr r xr r xr r xr r xr r xr r xr r xl l xr r xr r
+xr r xl l xl - x - x - x - x - x - x - x - x - x - x - x - x - x zl zxl zl zxl zl zxl zl zxl zl
+zxl l xl r xr r xr r xr r xr r xr r xr r xr r xr r xr - x - x - x - x zr zxr zr zxr zr zxr zr
+zxr zr zxr l x - x - x l xl l xl l xl l x - x r xr r xr r xr r xr zl zxl zl zxl zl zxl zl zxl
+zl zxl l xl l xl l xl l xl r x r xr r xr r xr r xr r xr r x - x - x - x - x - x - x - x - x - x
+- x - zxr zr zxr zr zxr zr zxr zr zxr zr xr r xl l xl l xl l xl l xl l xl l x -71 z -100 z -6
+l6 zl6 l12 - d2 -8
+# jack
+zl6 z6 l6 z6 l12 z6 -6 l6 z6 zl6 -6 zr12 l6 r6 zl6 z6 -6 z6 zr6 l6 -6 z6 zl6 zr6 -6 z6 zr6 l6
+zl6 r6 zr12 r12 zr6 r12 zr6 r12 zr6 r12 zr6 r23 - d2 -13 z -31 z -14 z -42 z -80 d2 -8
+# key
+r6 zr12 r18 z18 -6 zr6 r6 -3 r18 zr12 l6 zl12 l6 zl6 l12 zr6 zl6 l6 r6 zl6 z6 -6 zl6 z6 l6 zl12
+l9 - d2 -22 z -40 z -51 z -76 z -2 zl12 l6 r6 l11 - d2 -8
+# arthur
+l6 zl6 l6 zl6 l12 zl6 l18 zl6 l12 r6 l30 zl6 l6 zl6 l12 r - d2 -25 z -8 l6 zl6 l6 zl6 z6 l5 -
+d2 - r6 - d2 -42 z -50 z -56 z - z - z -49 z -2 l11 - d2 -20 z -19 z -40 z - z - z -115 z -90 z -4

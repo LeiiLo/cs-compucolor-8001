@@ -1,0 +1,58 @@
+# title
+-20 z -40
+# robot
+zxl4 zl2 zxl4 zl2 xl4 l2 xr3 -3 d2 -55 z -47 z -34 z -2
+# first
+zxr4 zr2 zxr4 zr2 xr4 r2 zxr4 zr2 zxr4 xr4 r2 xr4 r2 zx6 -6 zxr4 zr2 xr4 r2 xr4 r2 xr4 r2 xl2
+zxr4 zr2 zxr4 zr2 xr4 r2 zxr2 xr4 r2 xr4 r2 zxr4 zr2 xl4 l xl2 xr4 r2 xr4 r2 zxr5 zr2 xr4 r2
+xr4 r2 xr4 r2 xr4 r2 xr4 r2 zxr4 zr2 xl4 l2 xl -6 xr4 r2 zxr2 xr4 r2 zxr6 zr2 zxr6 zr2 xr6 r2
+xl6 l xr4 r2 xr5 r2 zxr2 xr4 r2 xr zxr4 zr2 xr4 r zxr4 zr2 xl4
+# chest
+-5 xl4 l2 xr4 r2 x2 xr4 r2 xr4 r2 xr4 r2 xr8 r2 zxr4 zr2 xl4 l2 zx3 xl4 l2 zx4 z2 xr4 r2 zxr3
+xr4 r2 xr5 - d2 -34 z -35 z -2
+# second
+xl6 l2 zxr6 zr2 xr3 zxr6 zr2 zxl6 zl2 zxl6 zl2 xl7 l2 xl10 l2 xl6 l2 zxr6 zr2 zxr18 zx4 zxr6
+zr2 x6 -2 zxr2 xr6 r2 xr8 r2 zxl6 zl2 xl2 zx5 zxr6 zr zxr5 xr6 r2 zxr6 zr2 x6 -2 xl6 l2 x6 -2
+zxr6 zr2 zxr6 zr2 zxr6 zr2 xl6 zr zxr zr zxr zr zxr zr zxr zr zxr zr zxr l xl l xl z zx z zx l
+xl l xl - x - x - x - x - x - x ru xru ru xru u xu u xu zu zxu zu zxu zl zxl zl xl zl zxl zl
+zxl zlu zxlu zlu zxlu zl zxl zl zxl z zx z zx - x - x ru xru ru xru u xu u xu - x - x - x - x -
+x - x z zx z zx zru zxru zru zxru zru zxru zru zxru zr zxr zr xr r xr r xr l xl l xl l xl l xl
+l xl l xl - x - x zr zxr zr xr z zx z x zru zxru zru zxru zru zxru zru zxru zu zxu zu zxu zr
+zxr zr xr - x - x - x - x r xr r xr z zx z zx zl zxl zl zxl zlu zxlu zlu zxlu zru zxru zru zxru
+ru xru ru xru u xu u xu lu xlu lu xlu ru xru ru xru zru zxru zru zxru z zx z zx zlu zxlu zlu
+zxlu u xu u xu ru xru ru xru ru xru ru xru r xr r xr r xr r xr zxr6 zr2 zxr11 xl6 l2 zxr6 zr2
+xr zxr6 zr2 xr6 r2 xr6 r2 xl3 xr6 r2 xr6 r2 xl5 zxr6 zr2 xr6 r2 zx2 x12 -2 zx6 z2 zxr6 zr2 xl6
+l2 zxr12 zr2 zx6 z2 x6 -2 x6 -2 zxl6 zl2 xr4 zxl6 zl2 xr10 r2 xr6 r2 xl2 zxr6 xr6 r2 zxr12 zr2
+zxr6 zr2 xl6 x6 -2 zx6 z2 xl4 xr10 r2 xr6 r2 xl5
+# abode
+-5 xr3 r2 xr3 r2 x3 -2 zxl xl3 l2 zxl6 zl2 xr3 zxr3 zr2 xr3 x3 -2 x3 -2 zx xr3 r2 xr3 r2 -2 d2
+-14 l5 r5 -5 zl5 l5 zr10 r8 -6 u xu u xu u xu u xu l25 zr10 r6 -10 zr2 r4 -20 l2 -3 l2 -3 l2 -
+l2 -3 z4 zl l2 -22 u xu u xu u xu u xu u xu u r6 - l5 - r6 -2 l2 -17 zxl3 zl2 xl3 l2 zx3 z2 zx3
+z2 x3 -2 xl3 l2 zxr3 zr2 xr3 r2 xr -2 d2 -15
+# third
+xr6 r2 zxr6 zr2 xr6 r2 zxr3 xr6 r2 xr6 r2 xr6 r2 xl5 zxr6 zr2 xr6 r x6 -2 zxr6 zr2 xr8 r2 zxr8
+zr2 zxr6 zr2 xl7 zxr6 zr2 x6 -2 zxr6 zr xr6 r2 xr6 r2 x4 xl3 zxr6 zxl6 zl zxl5 zx3 xl6 l2 zxl6
+zl2 xl6 l2 zxl6 zl2 zxl6 zl2 zx6 z2 xr4 zxr6 zr2 xr6 r2 zxr8 zr2 zxl6 zl2 xr6 r2 zxr6 zr2 xr6
+r2 zxr6 zr2 x6 -2 xr6 r2 x4 zxl6 zl2 xl6 l2 xr6 r2 xl6 l2 x4 xl6 l2 xr2 zxr6 zr zxr14 xr6 r2
+xl6 l2 zxr7 zr2 zxl6 xr6 r2 xl6 l2 zxr2 x6 -2 xr6 r2 zxl6 zl2 zx3 zxr6 xr6 r2 zxr7 zr2 zxr6 zr2
+zxr6 zr2 xr6 r2 zx6 z2 xr6 r2 xl3 zxr6 zr2 xl9 -61 zx6 z2 zxr14 xr6 r2 x6 -2 zxr6 zr2 x6 -2 xl3
+xr6 r2 xl5 x4 zxl6 zl2 zxl6 zl2 xl6 l2 xr8 r2 xr6 r2 xr5 zxr6 zr2 xl3 -6 zxl6 zl2 xr6 r xr6 r2
+xr6 r2 xl6 l2 xl6 l2 zxr6 xr6 r2 zxl6 zl2 xr5 zxl6 zl2 zxl6 zl2 xr6 r xl6 l2 xr6 r2 zxr9 zr2
+zx6 z2 xr6 r2 xl2 xr -6 zxr6 zr2 xl6 l2 xr2 xl2 xr6 r xr6 r2 zxr6 zr2 xr7 - d2 -14
+# out
+xr3 r2 zxr3 zr2 xr3 r2 zxr3 zr2 xr3 r2 xr3 r2 zxr3 zr2 xr3 r2 xr3 r2 zxr2 xr -2 d2 -15
+# fourth
+xr6 r2 xr6 r2 x4 xl3 xr4 zxr5 zr2 zxr5 zr2 xr x6 -2 xl5 zxr5 zr2 xr5 r2 zxr6 zr2 zxr5 zr2 zxr5
+zr2 xl7 xr5 r2 xr5 r2 zx2 zxr5 zr2 xr5 r2 xr5 r2 zxr5 zr2 zxr5 zr2 xl5 x5 - x - x r xr r xr u
+xu u xu zlu zxlu zlu zxlu ru xru ru xru zru zxru zru zxru l xl l xl zru zxru zru zxru zru zxru
+zru zxru zu zxu zu zxu zl zxl zl xl lu xlu lu xlu l xl l xl xr5 r2 xr5 r2 zxr5 zr2 xl6 l zxr5
+zr2 xl5 l2 zxr5 zr2 zxr5 zr2 xr6 r2 xr5 r2 zxr8 zr2 xl6 zx5 z2 xl zxr5 zr2 zxl xr5 r2 xr6 r2
+xr5 r2 zxr7 zr2 zxr6 zr2 zxl5 zl2 x5 -2 xl4 xr5 r2 zxr xr5 r2 zxr7 zr2 xr6 r2 xr5 r2 xl3
+# side
+-9 zxr3 zr2 xr3 r2 xr3 r2 zxr3 zr2 xr3 r2 x3 -2 xr3 r xr2 -6 l - d2 - x3 -3 d2 -15 xl3 l2 zxr3
+zr2 zxr3 zr2 xr3 r2 xr4 -2 d2 -37 z -2 xl3 l2 xl2 -6 r2 -3 r2 -3 r2 -3 r2 - r - r - r - r -3 r
+- r - r - r d2 -22 z - z - z -18 z -2 zxl3 zl2 zx3 z2 xr3 r2 xr4 r2 xr3 r2 xr -6 l -2 l2 -3 l2
+-3 l2 -3 l2 -3 l - l - l - l -3 l - d2 -14
+# leave
+xl3 l2 zxl3 zl2 xl3 l2 xl3 l2 xl2 -7 r - r - r - r - r - r - r -3 r - r -3 r -3 r - r - r - r -
+d2 -33 z - z - z - z -68
