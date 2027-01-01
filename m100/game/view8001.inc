@@ -18,6 +18,8 @@ ViewState .db   0                ; must follow ViewAim. 0 rests, 1 glides, more:
 ViewX   .dw     0                ; the left edge of the view, before any quake
 
 NextView:
+        xra     a
+        call    ViewWrite        ; the old name goes
         lxi     h,ViewMode
         mov     a,m
         inr     a
@@ -31,17 +33,22 @@ ViewKept:
         mvi     a,WHITE
 ViewWrite:                       ; the view's name in ink A
         mov     b,a
+        mvi     c,6              ; 6 letters to a name
         lda     ViewMode
+        dcr     a                ; FOLLOW 0, PAGES 1
+        jp      ViewNamedAs
+        mvi     a,2              ; GLIDE, the one it starts with, is last and says so
+        mvi     c,15
+ViewNamedAs:
         mov     e,a
         add     a
         add     e
-        add     a                ; 6 letters to a name
+        add     a
         mov     e,a
         mvi     d,0
         lxi     h,ViewNames
         dad     d
         lxi     d,VIEWNAMEAT
-        mvi     c,6
 ViewLetter:
         mov     a,m
         stax    d
@@ -54,9 +61,9 @@ ViewLetter:
         jnz     ViewLetter
         ret
 ViewNames:
-        .db     "GLIDE "
         .db     "FOLLOW"
         .db     "PAGES "
+        .db     "GLIDE (DEFAULT)"
 
 ; In place of AcrossCamera, with B = how far FOLLOW would look ahead.
 ViewAcross:
@@ -113,8 +120,11 @@ ViewPlain:
         jnc     ViewPut
         jmp     ViewStays
 ViewGlide:
+        .do     TIGHT            ; no room there: a leap far to the right slides back for a moment
+        .el
         cpi     96
         jnc     ViewPut
+        .fi
         sub     c
         mov     b,a              ; B = how far the view is from its aim
         lxi     h,ViewAim

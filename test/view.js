@@ -10,7 +10,7 @@ const key = (code, then = 0.15) => { m.press(code); run(then); };
 const byte = name => mem[names[name]], word = name => mem[names[name]] | mem[names[name] + 1] << 8;
 const x = () => word('selfx') >> 6, camera = () => word('camerax');
 // Row 3 of the screen, over the picture's left end: the letters, if their colour is white on black.
-const named = () => [...Array(7).keys()].map(i => mem[0x8000 + 484 + i * 2 + 1] === 7 ? String.fromCharCode(mem[0x8000 + 484 + i * 2]) : ' ').join('').trim();
+const named = () => [...Array(20).keys()].map(i => mem[0x8000 + 484 + i * 2 + 1] === 7 ? String.fromCharCode(mem[0x8000 + 484 + i * 2]) : ' ').join('').trim();
 const V = 86, LEFT = 26, RIGHT = 25, JUMP = 90;
 
 run(1); key(JUMP, 3);                               // a new game
@@ -19,7 +19,7 @@ run(1.5);
 
 // V goes round the three, and each one's name is shown for about two seconds.
 assert.strictEqual(byte('viewmode'), 0, 'gliding to begin with');
-for (const [mode, name] of [[1, 'FOLLOW'], [2, 'PAGES'], [0, 'GLIDE']]) {
+for (const [mode, name] of [[1, 'FOLLOW'], [2, 'PAGES'], [0, 'GLIDE (DEFAULT)']]) {
   key(V, 0.6);
   assert.strictEqual(byte('viewmode'), mode, 'V takes the next view');
   assert.strictEqual(named(), name, 'its name shows');

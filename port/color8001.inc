@@ -394,13 +394,9 @@ Tint:
         push    h
         push    d
         lhld    RectEnd
-        mov     a,l              ; the list holds 28; what follows in row 3 is the view's name
+        mov     a,l              ; the list holds 28 and lies in one page; what follows it is the view's name
         cpi     #RECTS+224
-        jnz     ListHasRoom
-        mov     a,h
-        cpi     /RECTS+224
         jz      TintDone
-ListHasRoom:
         mov     m,c              ; its last line + 9: never 0, which ends the list
         inx     h
         inx     h

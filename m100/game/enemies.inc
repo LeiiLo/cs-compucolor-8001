@@ -1248,7 +1248,10 @@ HarmHim:
         rnz
         mvi     m,SAFEFRAMES
         sta     Inspecting
+        .do     NOBELL
+        .el
         call    Ring
+        .fi
         mvi     a,SND16
         .do     RIVER
         call    IsSwimming       ; there it does not throw him up
@@ -1355,7 +1358,10 @@ NoSpurLoads:
         .fi
         mvi     b,0
         mvi     a,SND27
+        .do     NOBELL
+        .el
         call    Ring
+        .fi
 KeepEnergy:
         mov     m,b
         jmp     StatusChanged

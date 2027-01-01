@@ -170,8 +170,7 @@ Reload: mvi     a,FOURTICKS
         jmp     PeekAgain
 
 ; Ring the bell: for when he is hurt, and when a weapon gains a level. All registers are kept.
-        .do     NOBELL           ; 3C and 4A have no room for it
-Ring:   ret
+        .do     NOBELL           ; 3C and 4A have no room for it, nor for the calls of it
         .el
 Ring:
         push    psw

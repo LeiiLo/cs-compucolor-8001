@@ -223,8 +223,8 @@ for name in ('SoundNow', 'SoundLeft', 'SoundAt', 'SoundTone', 'SoundStep'):
 write(m, text)
 
 # The bell, for two of the sounds that went: being hurt, and a weapon's new level. See keys8001.inc.
-edit('game/enemies.inc', '        mvi     m,SAFEFRAMES\n        sta     Inspecting\n', '        mvi     m,SAFEFRAMES\n        sta     Inspecting\n        call    Ring\n')
-edit('game/enemies.inc', '\nKeepEnergy:\n', '\n        call    Ring\nKeepEnergy:\n')
+edit('game/enemies.inc', '        mvi     m,SAFEFRAMES\n        sta     Inspecting\n', '        mvi     m,SAFEFRAMES\n        sta     Inspecting\n        .do     NOBELL\n        .el\n        call    Ring\n        .fi\n')
+edit('game/enemies.inc', '\nKeepEnergy:\n', '\n        .do     NOBELL\n        .el\n        call    Ring\n        .fi\nKeepEnergy:\n')
 
 # Colour: the hooks into their painting. See color8001.inc.
 edit(m, '        .in     game/screen8001.inc\n', '        .in     game/screen8001.inc\n        .in     game/color8001.inc\n')

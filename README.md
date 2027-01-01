@@ -10,7 +10,8 @@ story to its normal ending, and the Sanctuary beyond it to the best ending and t
 Open **https://leiilo.github.io/cs-compucolor-8001/** (or download `index.html` and open it).
 
 ## Controls
-Press **jump** to start. Touch buttons on a phone; on a computer: arrows, Z jump, C hop, X fire, P
+Press **jump** to start. Touch buttons on a phone, where a thumb can slide from one arrow to another, the
+corner of the arrows (or the **Menu**) swaps them for a joystick, and ⛶ fills the screen; on a computer: arrows, Z jump, C hop, X fire, P
 pause, M map, A and S change weapon, V changes the view. Down goes through doors and talks.
 
 There are three views, and the new one's name shows for two seconds when you change. **Glide**, the
@@ -20,9 +21,9 @@ then jumps. In fights with big enemies and in scenes all three look alike. Part 
 
 The 8001's keyboard cannot tell when a key is let go. The game itself takes an arrow as "start
 walking" and the same arrow as "stop"; the page sends that stop for you when you let go (you can turn
-this off under **Chapters**).
+this off in the **Menu**).
 
-At the end of a chapter the next "tape" loads by itself. **Chapters** also starts any of them.
+At the end of a chapter the next "tape" loads by itself. The **Menu** also starts any of them.
 
 ## The machine
 An 8080 at 2 MHz, 32K of RAM, a screen of 80 x 25 characters in eight colours, each character cell

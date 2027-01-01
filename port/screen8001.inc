@@ -320,51 +320,44 @@ SendAgain:
 ClearLCD:
         lxi     h,SCREEN
         lxi     b,2000           ; 80 x 25 cells
-ClearText:
-        mvi     m,32
-        inx     h
-        mvi     m,WHITE
-        inx     h
-        dcx     b
-        mov     a,b
-        ora     c
-        jnz     ClearText
+        lxi     d,WHITE*256+32   ; a space, white on black
+        call    ClearCells8001
         lxi     h,VIEWAT
-        mvi     c,16
+        lxi     d,PLOTTED*256
 ClearViewRow:
-        mvi     b,48
-ClearViewCell:
-        mvi     m,0
-        inx     h
-        mvi     m,PLOTTED
-        inx     h
-        dcr     b
-        jnz     ClearViewCell
-        lxi     d,160-96
-        dad     d
-        dcr     c
+        lxi     b,48
+        call    ClearCells8001
+        lxi     b,160-96
+        dad     b
+        mov     a,h
+        cpi     /VIEWAT+2560     ; past the 16th row
         jnz     ClearViewRow
-        lxi     h,SCREEN         ; rows 0 to 3 and 20 to 24 keep colours: black on black
+        lxi     d,WHITEINK       ; rows 0 to 3 and 20 to 24 keep colours: black on black (D is 0).
+        lxi     h,SCREEN         ; WHITEINK is the colour every square begins with
         lxi     b,320
-        call    Hide
+        call    ClearCells8001
         lxi     h,SCREEN+3200
         lxi     b,400
-Hide:   mvi     m,WHITEINK       ; the colour every square begins with
-        inx     h
-        mvi     m,0
-        inx     h
-        dcx     b
-        mov     a,b
-        ora     c
-        jnz     Hide
-        dcr     a                ; send the colours, and paint them again
+        call    ClearCells8001
+        dcr     a                ; A was 0: send the colours, and paint them again
         sta     PassRows
         sta     KeyStage
         .do     CHAPTER=6
+        ret
         .el
         call    NoRects
-        call    NoSpans
+        jmp     NoSpans
         .fi
+; BC cells from HL on, each the byte E with the status D. A is 0 afterwards.
+ClearCells8001:
+        mov     m,e
+        inx     h
+        mov     m,d
+        inx     h
+        dcx     b
+        mov     a,b
+        ora     c
+        jnz     ClearCells8001
         ret
 
 PagesLeft .bs   1

@@ -3,45 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Cave Story on the Compucolor 8001</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23000'/%3E%3Cpath d='M1 1h6v1H1zM1 2h1v3H1zM1 5h6v1H1z' fill='%230ff'/%3E%3Cpath d='M3 3h2v1H3z' fill='%23f00'/%3E%3Cpath d='M6 6h2v1H6z' fill='%23ff0'/%3E%3C/svg%3E">
 <style>
-  html,body{margin:0;background:#111;color:#bbb;font:14px/1.45 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  main{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px}
+  html,body{margin:0;background:#111;color:#bbb;font:14px/1.45 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  main{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;box-sizing:border-box}
   [hidden]{display:none!important}
   a{color:#8cf}
   h1{font-size:19px;margin:8px 0;color:#eee}
+  h2{font-size:15px;margin:6px 0 0;color:#eee}
   p{margin:0;max-width:520px}
   #load{max-width:520px;padding:8px}
   #load li{margin:10px 0}
   input[type=file]{font:inherit;color:#eee;max-width:100%}
-  #progress,#busy{color:#fd6;min-height:1.45em}
+  #progress{color:#fd6;min-height:1.45em}
   details{max-width:520px;width:100%}
   pre{white-space:pre-wrap;font-size:11px}
   #game{display:contents}
+  /* the size of an arrow button; all the others go by it */
+  :root{--b:min(76px,9.5vh,17vw)}
+  @supports (height:1dvh){:root{--b:min(76px,9.5dvh,17vw)}}
+
+  .top{display:flex;align-items:center;gap:8px;width:min(100%,520px)}
+  #tape{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ddd;font-weight:600}
   #glass{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
-  canvas{background:#000;border-radius:6px;image-rendering:pixelated}
+  canvas{background:#000;border-radius:8px;image-rendering:pixelated;object-fit:contain}
   #screen{width:min(100%,900px,calc(72vh*960/700))}
   #view{width:min(100%,520px,calc(48vh*576/448))}
-  #panel{width:min(100%,520px);background:#000;border-radius:6px;padding:4px 8px;box-sizing:border-box;font:600 14px/1.3 ui-monospace,monospace;white-space:pre;overflow:hidden;min-height:11.4em}
-  #over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000c;border-radius:6px;text-align:center;padding:10px;color:#fff}
-  .bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(100%,520px)}
-  .bar button,#over button,dialog button{height:36px;padding:0 12px}
-  .pad{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;width:min(100%,520px)}
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,62px));gap:6px}
-  button{height:54px;border:1px solid #555;border-radius:10px;background:#222;color:#eee;font:600 13px system-ui,sans-serif;touch-action:none}
-  button:active,button.held{background:#555}
+  #panel{width:min(100%,520px);height:calc(10.4em + 8px);flex:none;background:#000;border-radius:8px;padding:4px max(10px,calc(50% - 12ch));box-sizing:border-box;font:600 14px/1.3 ui-monospace,monospace;white-space:pre;overflow:hidden}
+  #busy{position:absolute;top:8px;left:8px;right:8px;text-align:center;color:#fd6;pointer-events:none}
+  #busy:not(:empty){background:#000d;border-radius:8px;padding:4px 8px}
+  #over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000c;border-radius:8px;text-align:center;padding:10px;color:#fff}
+
+  button{border:1px solid #4a4a4a;border-radius:12px;background:#242424;color:#eee;font:600 13px system-ui,sans-serif;touch-action:none;cursor:pointer}
+  .top button,#over button,dialog button{height:36px;padding:0 12px;touch-action:manipulation}
+  .pad{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"few few few" "dpad . acts";align-items:end;row-gap:10px;width:min(100%,520px)}
+  .pad button{padding:0;box-shadow:0 3px 0 #000}
+  .pad button.held,.pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #000;filter:brightness(1.6)}
+  .pad i{font-style:normal;font-size:11px;opacity:.6}
+  .acts i{display:block}
+  .few{grid-area:few;display:flex;gap:6px}
+  .few button{flex:1;white-space:nowrap;height:calc(var(--b)*.55);min-height:34px;background:#1a1a1a;color:#ccc;font-size:12px}
+  .move{grid-area:dpad;position:relative;width:calc(var(--b)*3 + 4px);height:calc(var(--b)*3 + 4px)}
+  .dpad{display:grid;grid-template-columns:repeat(3,var(--b));grid-template-rows:repeat(3,var(--b));gap:2px;touch-action:none}
+  .stick{position:absolute;inset:0;border-radius:50%;background:radial-gradient(#262626,#191919);border:1px solid #4a4a4a;touch-action:none}
+  .stick span{position:absolute;text-align:center;line-height:1.1;color:#999;font-size:calc(var(--b)*.26);pointer-events:none}
+  .stick span.on{color:#fff}
+  .stick small{display:block;font-size:11px}
+  .stick [data-way="28"]{left:0;right:0;top:7px}
+  .stick [data-way="10"]{left:0;right:0;bottom:7px}
+  .stick [data-way="26"]{left:12px;top:50%;transform:translateY(-50%)}
+  .stick [data-way="25"]{right:12px;top:50%;transform:translateY(-50%)}
+  .knob{position:absolute;left:50%;top:50%;width:calc(var(--b)*1.2);height:calc(var(--b)*1.2);margin:calc(var(--b)*-.6) 0 0 calc(var(--b)*-.6);box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8a8a8a,#3c3c3c 70%);border:1px solid #999;box-shadow:0 4px 8px #000;pointer-events:none}
+  /* the corner of the pad changes between the two */
+  .pad #swap{position:absolute;left:0;top:0;width:calc(var(--b)*.62);height:calc(var(--b)*.62);border-radius:50%;background:#181818;font-size:calc(var(--b)*.3);color:#ccc}
+  .dpad button{font-size:calc(var(--b)*.3);line-height:1.1}
+  .dpad small{display:block;font-size:12px;color:#aaa}
+  .dpad [data-code="28"]{grid-area:1/2}
+  .dpad [data-code="26"]{grid-area:2/1}
+  .dpad [data-code="25"]{grid-area:2/3}
+  .dpad [data-code="10"]{grid-area:3/2}
+  .acts{grid-area:acts;position:relative;width:calc(var(--b)*2.6);height:calc(var(--b)*2.65)}
+  .acts button{position:absolute;border-radius:50%;font-size:15px}
+  .acts [data-code="90"]{right:0;bottom:calc(var(--b)*.5);width:calc(var(--b)*1.4);height:calc(var(--b)*1.4);background:#a3241d;border-color:#e0564c;font-size:18px}
+  .acts [data-code="88"]{left:0;bottom:0;width:calc(var(--b)*1.1);height:calc(var(--b)*1.1);background:#1d4f9e;border-color:#5a8fe0}
+  .acts [data-code="67"]{right:calc(var(--b)*1.35);top:0;width:calc(var(--b)*.95);height:calc(var(--b)*.95);background:#333}
+  /* until the first jump, which is what starts the game */
+  .pad button.first{animation:first 1.2s ease-in-out infinite}
+  @keyframes first{50%{box-shadow:0 0 0 6px #e0564c88}}
+
   select{font:inherit;background:#222;color:#eee;border:1px solid #555;border-radius:8px;height:36px;max-width:100%}
-  dialog{background:#181818;color:#ddd;border:1px solid #555;border-radius:12px;max-width:min(92vw,440px)}
+  dialog{background:#181818;color:#ddd;border:1px solid #555;border-radius:14px;width:min(92vw,440px);max-height:88vh;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+  dialog::backdrop{background:#000a}
   dialog > div{display:flex;flex-direction:column;gap:12px}
+  dialog button{flex:none;height:44px}
+  dialog label{display:flex;gap:10px;align-items:center}
+  dialog label input{flex:none;width:20px;height:20px}
+  dialog label select{flex:1;min-width:0}
+  .head{display:flex;justify-content:space-between;align-items:center}
+  .head h2{margin:0;font-size:19px}
+  dialog #x{width:44px;padding:0;border-radius:50%;font-size:18px}
+  /* the way back stands out: it is what is wanted most */
+  dialog #close{height:54px;background:#1f7a3d;border-color:#52d07c;color:#fff;font-size:17px}
+  dialog section{display:flex;flex-direction:column;gap:10px;border-top:1px solid #3a3a3a;padding-top:12px}
+  dialog h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#999}
+  .row{display:flex;gap:8px}
+  .row select{flex:1;min-width:0}
+  /* one of two: the one in use is filled and ticked */
+  .pick{display:grid;grid-template-columns:1fr 1fr;border:1px solid #555;border-radius:12px;overflow:hidden}
+  dialog .pick button{border:0;border-radius:0;background:#1b1b1b;color:#aaa}
+  dialog .pick button.on{background:#2f5580;color:#fff}
+  .pick button.on::before{content:"✓ "}
+  /* what cannot be undone is red, and erasing stands apart from the rest */
+  dialog button.danger{background:#9c2119;border-color:#ff7b70;color:#fff;font-size:14px}
+  #sure{border:2px solid #ff7b70}
+  #sure h2{margin:0;font-size:19px}
+  /* a computer has a keyboard: small buttons, so that they and the picture fit together */
+  @media (pointer:fine) and (min-height:541px){
+    :root{--b:52px}
+    #screen{width:min(100%,900px,calc(64vh*960/700))}
+  }
+  /* a phone held upright: everything on one screen, and the picture takes what the rest leaves */
+  @media (pointer:coarse) and (orientation:portrait){
+    body.playing{overflow:hidden}
+    body.playing main{height:100vh;height:100dvh;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+    #glass{flex:1 1 0;min-height:0}
+    #view,#screen{flex:1 1 0;min-height:0;width:min(100%,520px);height:100%}
+    #panel{font-size:min(14px,1.65vh)}
+  }
+  /* held sideways: arrows on the left, actions on the right */
   @media (orientation:landscape) and (max-height:540px){
-    main{display:grid;grid-template-columns:196px 1fr 196px;align-items:center;gap:4px;padding:2px}
-    #glass{grid-column:2;grid-row:1}
-    #screen{width:min(100%,calc(96vh*960/700))}
-    #view{width:min(100%,calc(62vh*576/448))}
-    #panel{font-size:11px}
-    .pad{display:contents} .left{grid-column:1;grid-row:1} .right{grid-column:3;grid-row:1}
-    .bar,p,details,#load{grid-column:1/4}
+    :root{--b:min(64px,15vh)}
+    body.playing{overflow:hidden}
+    body.playing main{display:grid;height:100vh;height:100dvh;padding:4px;gap:4px 8px;grid-template-columns:calc(var(--b)*3 + 4px) 1fr calc(var(--b)*3 + 4px);grid-template-rows:auto 1fr auto;grid-template-areas:"top glass few" ". glass ." "dpad glass acts"}
+    .top{grid-area:top;width:100%;flex-wrap:wrap;gap:4px}
+    #tape{flex-basis:100%}
+    #glass{grid-area:glass;height:100%;min-height:0;justify-content:center}
+    #view,#screen{flex:1 1 0;min-height:0;width:100%;height:100%}
+    #panel{font-size:min(12px,2.7vh);line-height:1.2;height:calc(9.6em + 8px)}
+    .pad{display:contents}
+    .few{grid-area:few;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-self:start}
+    .few button{height:32px;min-height:0}
+    .few [data-code="80"]{grid-column:1/3}
+    .move{align-self:end}
+    .acts{grid-area:acts;align-self:end;justify-self:end}
   }
 </style>
 </head>
@@ -57,51 +144,85 @@
     <p id="progress" role="status"></p>
   </section>
   <div id="game" hidden>
+    <header class="top">
+      <span id="tape"></span>
+      <button id="full" aria-label="Full screen" hidden>⛶</button>
+      <button id="chapters">☰ Menu</button>
+    </header>
     <div id="glass">
       <canvas id="screen" width="960" height="700" aria-label="The Compucolor's screen"></canvas>
       <canvas id="view" width="576" height="448" hidden aria-label="The game"></canvas>
       <div id="panel" hidden></div>
       <div id="over" hidden><p id="oversay"></p><button id="again">Load the tape again</button></div>
+      <p id="busy" role="status"></p>
     </div>
     <div class="pad">
-      <div class="grid left">
-        <span></span><button data-code="28">▲<br>look</button><span></span>
-        <button data-code="26">◀</button><button data-code="10">▼<br>talk</button><button data-code="25">▶</button>
+      <div class="few">
+        <button data-code="65">◀ weapon</button><button data-code="83">weapon ▶</button><button data-code="77">map <i>M</i></button><button data-code="86">view <i>V</i></button><button data-code="80">pause <i>P</i></button>
       </div>
-      <div class="grid right">
-        <button data-code="80">pause</button><button data-code="77">map</button><button data-code="65">weapon ◀</button>
-        <button data-code="83">weapon ▶</button><button data-code="67">hop</button><button data-code="88">fire<br>X</button>
-        <button data-code="86">view<br>V</button><span></span><button data-code="90">jump<br>Z</button>
+      <div class="move">
+        <div class="dpad">
+          <button data-code="28" aria-label="look up">▲<small>look</small></button>
+          <button data-code="26" aria-label="left">◀</button>
+          <button data-code="25" aria-label="right">▶</button>
+          <button data-code="10" aria-label="down, talk">▼<small>talk</small></button>
+        </div>
+        <div class="stick" role="application" aria-label="Joystick" hidden>
+          <span data-way="28">▲<small>look</small></span><span data-way="26">◀</span><span data-way="25">▶</span><span data-way="10">▼<small>talk</small></span>
+          <div class="knob"></div>
+        </div>
+        <button id="swap"></button>
+      </div>
+      <div class="acts">
+        <button data-code="67">hop<i>C</i></button><button data-code="88">fire<i>X</i></button><button data-code="90">jump<i>Z</i></button>
       </div>
     </div>
-    <div class="bar">
-      <span id="tape"></span>
-      <button id="chapters">Chapters</button>
-      <button id="shape"></button>
-    </div>
-    <p id="busy" role="status"></p>
   </div>
-  <dialog id="menu">
+  <dialog id="menu" aria-labelledby="menuword">
     <div>
-      <label>Start from <select id="pick"></select></label>
-      <label><input type="checkbox" id="hold"> Arrows walk while held (the 8001 cannot tell when a key is let go, so the page sends a stop for you)</label>
-      <label>Processor <select id="speed"><option value="1">as in a real 8001</option><option value="2">2 times as fast (no real 8001)</option><option value="3">3 times as fast (no real 8001)</option></select></label>
-      <label><input type="checkbox" id="bell"> Bell: rings when you are hurt and when a weapon gains a level</label>
-      <button id="go">Load that tape</button>
-      <button id="erase">Erase all saves</button>
-      <button id="forget" hidden>Use a different copy of the game</button>
-      <button id="close">Back to the game</button>
+      <div class="head"><h2 id="menuword">Menu</h2><button id="x" aria-label="Close the menu">✕</button></div>
+      <button id="close">▶ Back to the game</button>
+      <section>
+        <h3>Controls</h3>
+        <div class="pick" role="group" aria-label="Controls"><button id="pad-arrows">Arrows</button><button id="pad-stick">Joystick</button></div>
+        <label><input type="checkbox" id="hold"> Walk only while held (the 8001 cannot tell when a key is let go, so the page sends a stop for you)</label>
+      </section>
+      <section>
+        <h3>Picture and sound</h3>
+        <div class="pick" role="group" aria-label="Picture"><button id="shape-big">Big view</button><button id="shape-real">Whole 8001 screen</button></div>
+        <label><input type="checkbox" id="bell"> Bell: rings when you are hurt and when a weapon gains a level</label>
+        <label>Processor <select id="speed"><option value="1">as in a real 8001</option><option value="2">2 times as fast (no real 8001)</option><option value="3">3 times as fast (no real 8001)</option></select></label>
+      </section>
+      <section>
+        <h3>Chapter</h3>
+        <div class="row"><select id="pick" aria-label="Start from"></select><button id="go">Load</button></div>
+      </section>
+      <section>
+        <h3>How to play</h3>
+        <p id="help">Press <b>jump</b> to start. Down goes through doors, talks and opens. <b>View</b> changes how the picture follows you: Glide, Follow (as on the Model 100) or Pages. The end of a chapter loads the next tape by itself. On a computer: arrows, Z jump, C hop, X fire, P pause, M map, A and S change weapon, V view.</p>
+        <details>
+          <summary>About this</summary>
+          <p>An emulated Compucolor 8001 with 32K. The screen and memory are as in its manual. Where its timer and keyboard chip sits, and what its keyboard sends, are from the maker's schematic and manual. The letter shapes are your browser's. It has never run on a real 8001. The 8001 has only a bell; its pitch here is a guess.</p>
+          <p>The colours are ours: the TRS-80 Model 100 version this began from has none.</p>
+          <p>Fan project. Cave Story is by Studio Pixel (Daisuke "Pixel" Amaya) and published by Nicalis; this is not connected with either.</p>
+          <p>Code © 2026 LeiiLo, MIT licence: <a href="https://github.com/LeiiLo/cs-compucolor-8001">github.com/LeiiLo/cs-compucolor-8001</a></p>
+          <pre id="licences"></pre>
+        </details>
+      </section>
+      <section>
+        <button id="forget" hidden>Use a different copy of the game</button>
+        <button id="erase" class="danger">⚠ Erase all saves</button>
+      </section>
     </div>
   </dialog>
-  <p id="help">Press <b>jump</b> to start. Down goes through doors, talks and opens. The end of a chapter loads the next tape by itself. On a computer: arrows, Z jump, C hop, X fire, P pause, M map, A and S change weapon, V changes the view. The views are Glide, Follow (as on the Model 100) and Pages.</p>
-  <details>
-    <summary>About this</summary>
-    <p>An emulated Compucolor 8001 with 32K. The screen and memory are as in its manual. Where its timer and keyboard chip sits, and what its keyboard sends, are from the maker's schematic and manual. The letter shapes are your browser's. It has never run on a real 8001. The 8001 has only a bell; its pitch here is a guess.</p>
-    <p>The colours are ours: the TRS-80 Model 100 version this began from has none.</p>
-    <p>Fan project. Cave Story is by Studio Pixel (Daisuke "Pixel" Amaya) and published by Nicalis; this is not connected with either.</p>
-    <p>Code © 2026 LeiiLo, MIT licence: <a href="https://github.com/LeiiLo/cs-compucolor-8001">github.com/LeiiLo/cs-compucolor-8001</a></p>
-    <pre id="licences"></pre>
-  </details>
+  <dialog id="sure" aria-labelledby="sureword" aria-describedby="surewhat">
+    <div>
+      <h2 id="sureword">Are you sure?</h2>
+      <p id="surewhat">This will erase ALL saves and is not reversible.</p>
+      <button id="no" autofocus>No, keep my saves</button>
+      <button id="yes" class="danger">Yes, erase all saves</button>
+    </div>
+  </dialog>
 </main>
 <script>/*SCRIPTS*/</script>
 <script type="application/json" id="tapes">/*TAPES*/</script>
@@ -159,7 +280,9 @@ function paint() {
   view.imageSmoothingEnabled = false;
   view.drawImage($('screen'), 2 * 12, 4 * 28, 48 * 12, 16 * 28, 0, 0, 576, 448);     // the picture
   // a newly chosen view's name is just above the picture on the screen: here it goes over its top left
-  if (mem[0x8000 + (3 * 80 + 2) * 2 + 1] & 7) view.drawImage($('screen'), 2 * 12, 3 * 28, 6 * 12, 28, 0, 0, 6 * 12, 28);
+  let named = 0;                                   // its letters are the row's that are not black
+  while (named < 20 && mem[0x8000 + (3 * 80 + 2 + named) * 2 + 1] & 7) named++;
+  if (named) view.drawImage($('screen'), 2 * 12, 3 * 28, named * 12, 28, 0, 0, named * 12, 28);
   let panel = '';                                  // and the words beside it, as text underneath
   for (let row = 4; row < 20; row += 2) {
     let line = '', ink = 7;
@@ -171,13 +294,18 @@ function paint() {
   }
   if (panel !== panelWas) $('panel').innerHTML = panelWas = panel;
 }
+// Of two buttons that are each other's alternative, mark the one in use.
+function choose(one, other, first) {
+  for (const [id, on] of [[one, first], [other, !first]]) { $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); }
+}
 function shape() {
   $('screen').hidden = big; $('view').hidden = !big; $('panel').hidden = !big;
-  $('shape').textContent = big ? 'Real screen' : 'Big view';
+  choose('shape-big', 'shape-real', big);
   shown.fill(0); panelWas = '';
   if (machine) paint();
 }
-$('shape').addEventListener('click', () => { big = !big; kept.set('shape', big ? 'big' : 'real'); shape(); });
+for (const [id, which] of [['shape-big', true], ['shape-real', false]])
+  $(id).addEventListener('click', () => { big = which; kept.set('shape', big ? 'big' : 'real'); shape(); });
 
 // ---- the machine and its tapes -------------------------------------------------------------------
 let machine = null, number = +kept.get('tape') || 1, saves = null, finished = false, wanted = 0, last = null, running = false, loading = false;
@@ -282,13 +410,99 @@ function up(code) {
   if (!held.delete(code) || !hold || !machine) return;
   queue.push(32, ...held);                        // stop, then go on with what is still held
 }
-for (const button of document.querySelectorAll('.pad button')) {
-  const code = Number(button.dataset.code);
-  button.addEventListener('pointerdown', event => { event.preventDefault(); button.setPointerCapture(event.pointerId); button.classList.add('held'); down(code); });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    button.addEventListener(type, () => { button.classList.remove('held'); up(code); });
-  button.addEventListener('contextmenu', event => event.preventDefault());
+function press(button, event) {
+  if (event) try { button.setPointerCapture(event.pointerId); } catch {}
+  button.classList.add('held'); button.classList.remove('first');
+  down(Number(button.dataset.code));
 }
+function release(button) {
+  if (!button.classList.contains('held')) return;
+  button.classList.remove('held');
+  up(Number(button.dataset.code));
+}
+for (const button of document.querySelectorAll('.few button, .acts button')) {
+  button.addEventListener('pointerdown', event => { event.preventDefault(); press(button, event); });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, () => release(button));
+}
+// A thumb on the arrows can slide from one to another: the pad follows it.
+const dpad = document.querySelector('.dpad'), thumbs = new Map();          // pointer -> the arrow under it
+dpad.addEventListener('pointerdown', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  event.preventDefault();
+  try { button.releasePointerCapture(event.pointerId); dpad.setPointerCapture(event.pointerId); } catch {}
+  thumbs.set(event.pointerId, button); press(button);
+});
+dpad.addEventListener('pointermove', event => {
+  const was = thumbs.get(event.pointerId);
+  if (!was) return;
+  const now = document.elementFromPoint(event.clientX, event.clientY)?.closest('.dpad button');
+  if (!now || now === was) return;                                         // between two, the last one holds
+  release(was); press(now); thumbs.set(event.pointerId, now);
+});
+for (const type of ['pointerup', 'pointercancel'])
+  dpad.addEventListener(type, event => { const was = thumbs.get(event.pointerId); thumbs.delete(event.pointerId); if (was) release(was); });
+
+// The joystick: which way it leans is which keys are held. Left or right may go with looking up; down
+// counts only when it is mostly down, so that walking does not talk to people or go through doors.
+const stick = document.querySelector('.stick'), knob = stick.querySelector('.knob');
+let finger = null, leaning = [];
+function push(ways) {
+  for (const code of leaning) if (!ways.includes(code)) up(code);
+  for (const code of ways) if (!leaning.includes(code)) down(code);
+  leaning = ways;
+  for (const mark of stick.querySelectorAll('span')) mark.classList.toggle('on', ways.includes(+mark.dataset.way));
+}
+function lean(event) {
+  const box = stick.getBoundingClientRect(), radius = box.width / 2;
+  let x = event.clientX - box.left - radius, y = event.clientY - box.top - radius;
+  const far = Math.hypot(x, y), reach = radius * .55;
+  if (far > reach) { x *= reach / far; y *= reach / far; }
+  knob.style.transform = `translate(${x}px,${y}px)`;
+  const ways = [], angle = Math.atan2(y, x) * 180 / Math.PI;               // 0 is right, 90 down
+  if (far >= radius * .28) {
+    if (Math.abs(angle) < 60) ways.push(25); else if (Math.abs(angle) > 120) ways.push(26);
+    if (angle > -150 && angle < -30) ways.push(28); else if (angle > 60 && angle < 120) ways.push(10);
+  }
+  push(ways);
+}
+function letGo() { finger = null; knob.style.transform = ''; push([]); }
+stick.addEventListener('pointerdown', event => {
+  if (finger !== null) return;
+  event.preventDefault(); finger = event.pointerId;
+  try { stick.setPointerCapture(finger); } catch {}
+  lean(event);
+});
+stick.addEventListener('pointermove', event => { if (event.pointerId === finger) lean(event); });
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  stick.addEventListener(type, event => { if (event.pointerId === finger) letGo(); });
+addEventListener('blur', letGo);
+
+let joystick = kept.get('pad') === 'stick';
+function movement() {
+  dpad.hidden = joystick; stick.hidden = !joystick;
+  $('swap').textContent = joystick ? '✛' : '🕹️';
+  $('swap').setAttribute('aria-label', joystick ? 'Use the arrow buttons' : 'Use a joystick');
+  choose('pad-arrows', 'pad-stick', !joystick);
+}
+function use(which) { letGo(); joystick = which; kept.set('pad', which ? 'stick' : 'arrows'); movement(); }
+$('swap').addEventListener('click', () => use(!joystick));
+$('pad-arrows').addEventListener('click', () => use(false));
+$('pad-stick').addEventListener('click', () => use(true));
+movement();
+document.querySelector('.pad').addEventListener('contextmenu', event => event.preventDefault());
+
+// Full screen, and a screen that does not go dark in a long talk.
+if (document.fullscreenEnabled) {
+  $('full').hidden = false;
+  $('full').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({navigationUI: 'hide'})).catch(() => {}); });
+}
+let awake = null;
+async function stayAwake() {
+  if (awake || !navigator.wakeLock) return;
+  try { awake = await navigator.wakeLock.request('screen'); awake.addEventListener('release', () => awake = null); } catch {}
+}
+addEventListener('pointerdown', stayAwake);
 const KEYS = {ArrowLeft: 26, ArrowRight: 25, ArrowUp: 28, ArrowDown: 10, ' ': 32};
 const codeOf = key => KEYS[key] ?? (/^[a-z]$/i.test(key) ? key.toUpperCase().charCodeAt(0) : null);
 addEventListener('keydown', event => {
@@ -304,6 +518,18 @@ addEventListener('blur', () => { for (const code of [...held]) up(code); });
 // ---- the menu ------------------------------------------------------------------------------------
 $('chapters').addEventListener('click', () => { keep(); $('menu').showModal(); });
 $('close').addEventListener('click', () => $('menu').close());
+$('x').addEventListener('click', () => $('menu').close());
+// A tap outside a popup closes it, as "back" or "no" would. The popup is also the target of taps on its
+// own bare edge, so where the tap was is looked at too, both when it begins and when it ends.
+for (const popup of [$('menu'), $('sure')]) {
+  const outside = event => {
+    const r = popup.getBoundingClientRect();
+    return event.target === popup && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom);
+  };
+  let began = false;
+  popup.addEventListener('pointerdown', event => began = outside(event));
+  popup.addEventListener('click', event => { if (began && outside(event)) popup.close(); began = false; });
+}
 $('go').addEventListener('click', () => { $('menu').close(); load(+$('pick').value); });
 $('speed').value = speed;
 $('speed').addEventListener('change', () => { speed = +$('speed').value; kept.set('speed', speed); if (machine) machine.speed = speed; });
@@ -311,15 +537,18 @@ $('bell').checked = bell;
 $('bell').addEventListener('change', () => { bell = $('bell').checked; kept.set('bell', bell ? 'yes' : 'no'); });
 $('hold').checked = hold;
 $('hold').addEventListener('change', () => { hold = $('hold').checked; kept.set('hold', hold ? 'yes' : 'no'); });
-$('erase').addEventListener('click', () => {
-  if (!confirm('Erase every save and begin again?')) return;
+$('erase').addEventListener('click', () => $('sure').showModal());
+$('no').addEventListener('click', () => $('sure').close());
+$('yes').addEventListener('click', () => {
   kept.drop('saves'); saves = null; if (machine) machine.mem.fill(0, SAVES);
-  $('menu').close(); load(1);
+  $('sure').close(); $('menu').close(); load(1);
 });
 for (const t of LIST) $('pick').add(new Option(`${chapterOf(t.tape)} (${t.tape})`, t.number));
 
 function start() {
-  $('load').hidden = true; $('game').hidden = false; $('help').hidden = false;
+  $('load').hidden = true; $('game').hidden = false;
+  document.body.classList.add('playing');
+  document.querySelector('.pad [data-code="90"]').classList.add('first');
   shape();
   load(LIST.some(t => t.number === number) ? number : 1);
 }
@@ -397,7 +626,7 @@ function store(mode, act) {
 async function snake(say) {                       // get Python ready, with the player's copy unpacked
   if (python) return;
   const copy = await store('readonly', files => files.get('zip')).catch(() => null);
-  if (!copy) throw new Error('choose your zip of the game again (Chapters, "a different copy")');
+  if (!copy) throw new Error('choose your zip of the game again (Menu, "a different copy")');
   say('Getting Python (about 10 MB, the first time only)…');
   if (!window.loadPyodide) await script(PYODIDE + 'pyodide.js');
   const ready = await loadPyodide({indexURL: PYODIDE, stdout: () => {}, stderr: () => {}});
@@ -438,7 +667,7 @@ else {
   };
   $('forget').addEventListener('click', forget);
   if (kept.get('built.1')) start();
-  else { $('load').hidden = false; $('help').hidden = true; }
+  else $('load').hidden = false;
   $('file').addEventListener('change', async event => {
     const file = event.target.files[0];
     if (!file) return;
