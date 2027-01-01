@@ -377,8 +377,14 @@ Walking:
         mov     a,m              ; six frames: a step, together, the other step, together
         inr     m
         cpi     5
+        .do     CHAPTER=2        ; the next piece of the map is loaded over WalkTime: whatever is there then, he walks on
+        jc      WalkOn
+        mvi     m,0
+        mvi     a,5
+        .el
         jnz     WalkOn
         mvi     m,0
+        .fi
 WalkOn:
         mov     e,a
         mvi     d,0
